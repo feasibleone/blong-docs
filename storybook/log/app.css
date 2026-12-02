@@ -2368,24 +2368,6 @@ i.wx-2ZWgb4:before {
   display: block;
   min-width: 0;
 }
-@font-face {
-  font-family: Roboto;
-  font-style: normal;
-  font-weight: 400;
-  src:
-    local(""),
-    url(https://cdn.svar.dev/fonts/roboto/regular.woff2) format("woff2"),
-    url(https://cdn.svar.dev/fonts/roboto/regular.woff) format("woff");
-}
-@font-face {
-  font-family: Roboto;
-  font-style: normal;
-  font-weight: 500;
-  src:
-    local(""),
-    url(https://cdn.svar.dev/fonts/roboto/500.woff2) format("woff2"),
-    url(https://cdn.svar.dev/fonts/roboto/500.woff) format("woff");
-}
 .wx-material-theme {
   --wx-color-primary: #2f77e3;
   --wx-color-primary-selected: #d5e6ff;
@@ -2623,42 +2605,6 @@ i.wx-2ZWgb4:before {
 .wx-material-theme *:before,
 .wx-material-theme *:after {
   box-sizing: border-box;
-}
-@font-face {
-  font-family: Open Sans;
-  font-style: normal;
-  font-weight: 500;
-  src:
-    local(""),
-    url(https://cdn.svar.dev/fonts/open-sans/500.woff2) format("woff2"),
-    url(https://cdn.svar.dev/fonts/open-sans/500.woff) format("woff");
-}
-@font-face {
-  font-family: Open Sans;
-  font-style: normal;
-  font-weight: 400;
-  src:
-    local(""),
-    url(https://cdn.svar.dev/fonts/open-sans/regular.woff2) format("woff2"),
-    url(https://cdn.svar.dev/fonts/open-sans/regular.woff) format("woff");
-}
-@font-face {
-  font-family: Open Sans;
-  font-style: normal;
-  font-weight: 600;
-  src:
-    local(""),
-    url(https://cdn.svar.dev/fonts/open-sans/600.woff2) format("woff2"),
-    url(https://cdn.svar.dev/fonts/open-sans/600.woff) format("woff");
-}
-@font-face {
-  font-family: Open Sans;
-  font-style: normal;
-  font-weight: 700;
-  src:
-    local(""),
-    url(https://cdn.svar.dev/fonts/open-sans/700.woff2) format("woff2"),
-    url(https://cdn.svar.dev/fonts/open-sans/700.woff) format("woff");
 }
 .wx-willow-theme {
   --wx-color-primary: #37a9ef;
@@ -5911,41 +5857,5 @@ i.wx-U0Bx7pIR {
 .wx-theme.wx-willow-theme,
 .wx-theme.wx-willow-dark-theme {
   --wx-font-family: inherit;
-}
-@font-face {
-  font-family: Roboto;
-  font-style: normal;
-  font-weight: 400;
-  src: local("Roboto");
-}
-@font-face {
-  font-family: Roboto;
-  font-style: normal;
-  font-weight: 500;
-  src: local("Roboto Medium"), local("Roboto");
-}
-@font-face {
-  font-family: "Open Sans";
-  font-style: normal;
-  font-weight: 400;
-  src: local("Open Sans");
-}
-@font-face {
-  font-family: "Open Sans";
-  font-style: normal;
-  font-weight: 500;
-  src: local("Open Sans Medium"), local("Open Sans");
-}
-@font-face {
-  font-family: "Open Sans";
-  font-style: normal;
-  font-weight: 600;
-  src: local("Open Sans SemiBold"), local("Open Sans");
-}
-@font-face {
-  font-family: "Open Sans";
-  font-style: normal;
-  font-weight: 700;
-  src: local("Open Sans Bold"), local("Open Sans");
 }
 /*# sourceMappingURL=app.css.map */

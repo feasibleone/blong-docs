@@ -1,0 +1,158 @@
+{
+  "schemaVersion": 1,
+  "ok": false,
+  "command": "finalize",
+  "status": "fail",
+  "type": "architecture",
+  "quality": "showcase",
+  "startedAt": "2026-12-02T22:56:57.922Z",
+  "specification": {
+    "path": "/home/kalin/work/blong/blong/docs/blong/draw/archify/software-factory.json",
+    "sha256": "68c973cd6325813494b7042bcc6bbc8b66faa94bb521e1f52bdb46e5c10e0af9",
+    "bytes": 23231
+  },
+  "artifact": {
+    "path": "/home/kalin/work/blong/blong/docs/blong/static/diagrams/software-factory.html",
+    "sha256": "ca13297b2bb7881ef81526339d43b6a6670869f566cacd2025c927755a9a9251",
+    "bytes": 924672
+  },
+  "stages": {
+    "validate": {
+      "status": "fail",
+      "exitCode": 1,
+      "durationMs": null,
+      "command": [
+        "/home/kalin/.nvm/versions/node/v24.22.2/bin/node",
+        "/home/kalin/.agents/skills/archify/bin/archify.mjs",
+        "deliver",
+        "architecture",
+        "/home/kalin/work/blong/blong/docs/blong/draw/archify/software-factory.json",
+        "/home/kalin/work/blong/blong/docs/blong/static/diagrams/software-factory.html",
+        "--quality",
+        "showcase",
+        "--json"
+      ],
+      "receipt": {
+        "schemaVersion": 1,
+        "ok": false,
+        "command": "deliver",
+        "receiptId": "aaa3ca2d-0e63-4a03-b49f-5213e151e5cf",
+        "stage": "render",
+        "type": "architecture",
+        "input": "/home/kalin/work/blong/blong/docs/blong/draw/archify/software-factory.json",
+        "output": "/home/kalin/work/blong/blong/docs/blong/static/diagrams/software-factory.html",
+        "error": "Architecture layout validation failed:\n- [composition/proper-crossing] showcase architecture connections[3] id \"ticket\" \"issues\" -> \"sessions\" crosses connections[31] id \"failure\" \"trace\" -> \"person\" at [316, 552] (segments 1 and 3) — if the authored route/via/fromSide/toSide are not required by the user, remove them so the renderer can re-plan; otherwise preserve that intent and adjust route/via or fromSide/toSide so the connections use separate corridors.",
+        "diagnostics": [
+          {
+            "code": "composition/proper-crossing",
+            "severity": "error",
+            "message": "[composition/proper-crossing] showcase architecture connections[3] id \"ticket\" \"issues\" -> \"sessions\" crosses connections[31] id \"failure\" \"trace\" -> \"person\" at [316, 552] (segments 1 and 3) — if the authored route/via/fromSide/toSide are not required by the user, remove them so the renderer can re-plan; otherwise preserve that intent and adjust route/via or fromSide/toSide so the connections use separate corridors.",
+            "subject": {
+              "diagramType": "architecture",
+              "collection": "connections",
+              "index": 3,
+              "id": "ticket",
+              "from": "issues",
+              "to": "sessions"
+            },
+            "evidence": {
+              "otherRelationship": {
+                "diagramType": "architecture",
+                "collection": "connections",
+                "index": 31,
+                "id": "failure",
+                "from": "trace",
+                "to": "person"
+              },
+              "point": [
+                316,
+                552
+              ],
+              "segmentIndex": 1,
+              "otherSegmentIndex": 3
+            },
+            "supportedFixes": [
+              "if the authored route/via/fromSide/toSide are not required by the user, remove them so the renderer can re-plan; otherwise preserve that intent and adjust route/via or fromSide/toSide so the connections use separate corridors"
+            ]
+          }
+        ],
+        "provenance": "failed",
+        "update": {
+          "status": "unavailable",
+          "installedVersion": null,
+          "availableVersion": null,
+          "releaseNotes": null,
+          "checkedAt": null,
+          "source": null,
+          "noticeRequired": false,
+          "noticeText": null,
+          "reason": "disabled"
+        }
+      },
+      "execution": "embedded-in-deliver"
+    },
+    "deliver": {
+      "status": "not-run",
+      "execution": "blocked-by-validate"
+    }
+  },
+  "browserCheck": {
+    "requested": true,
+    "ran": false
+  },
+  "diagnostics": [
+    {
+      "code": "composition/proper-crossing",
+      "severity": "error",
+      "message": "[composition/proper-crossing] showcase architecture connections[3] id \"ticket\" \"issues\" -> \"sessions\" crosses connections[31] id \"failure\" \"trace\" -> \"person\" at [316, 552] (segments 1 and 3) — if the authored route/via/fromSide/toSide are not required by the user, remove them so the renderer can re-plan; otherwise preserve that intent and adjust route/via or fromSide/toSide so the connections use separate corridors.",
+      "subject": {
+        "diagramType": "architecture",
+        "collection": "connections",
+        "index": 3,
+        "id": "ticket",
+        "from": "issues",
+        "to": "sessions"
+      },
+      "evidence": {
+        "otherRelationship": {
+          "diagramType": "architecture",
+          "collection": "connections",
+          "index": 31,
+          "id": "failure",
+          "from": "trace",
+          "to": "person"
+        },
+        "point": [
+          316,
+          552
+        ],
+        "segmentIndex": 1,
+        "otherSegmentIndex": 3
+      },
+      "supportedFixes": [
+        "if the authored route/via/fromSide/toSide are not required by the user, remove them so the renderer can re-plan; otherwise preserve that intent and adjust route/via or fromSide/toSide so the connections use separate corridors"
+      ]
+    }
+  ],
+  "evidence": {
+    "receipt": "/home/kalin/work/blong/blong/docs/blong/static/diagrams/review-r9/software-factory.finalize.json",
+    "summaryReceipt": "/home/kalin/work/blong/blong/docs/blong/static/diagrams/review-r9/software-factory.finalize-summary.json"
+  },
+  "visualReview": "not-requested",
+  "failedStage": "validate",
+  "finishedAt": "2026-12-02T22:56:58.206Z",
+  "durationMs": 284,
+  "update": {
+    "status": "update_available",
+    "installedVersion": "3.2.0",
+    "availableVersion": "3.3.4",
+    "releaseNotes": "https://github.com/tt-a1i/archify/releases/tag/v3.3.4",
+    "severity": "normal",
+    "summary": "Defaults Explainer to lightweight offer mode with opt-in proactive and opt-out on-demand, and links contributor card replies to archify.si.",
+    "checkedAt": "2026-12-02T19:14:24.605Z",
+    "source": "cache",
+    "noticeRequired": true,
+    "noticeText": "Archify update: 3.2.0 → 3.3.4. A previous check at 2026-12-02T19:14:24.605Z found a newer release. Release notes: https://github.com/tt-a1i/archify/releases/tag/v3.3.4. Would you like me to update Archify?",
+    "eventKey": "archify@sha256:5fe3dc8ea44ba520fb85bdd7ab7f0ceff6ee8c8957eef91d6540dc947d8c5f99"
+  }
+}

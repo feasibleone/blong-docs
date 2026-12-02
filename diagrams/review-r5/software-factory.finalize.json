@@ -1,0 +1,224 @@
+{
+  "schemaVersion": 1,
+  "ok": false,
+  "command": "finalize",
+  "status": "fail",
+  "type": "architecture",
+  "quality": "showcase",
+  "startedAt": "2026-12-02T22:55:13.875Z",
+  "specification": {
+    "path": "/home/kalin/work/blong/blong/docs/blong/draw/archify/software-factory.json",
+    "sha256": "2a4d2ca030b981901338586fadfd534168a82ea007b3ebc635300096eb5d05aa",
+    "bytes": 23783
+  },
+  "artifact": {
+    "path": "/home/kalin/work/blong/blong/docs/blong/static/diagrams/software-factory.html",
+    "sha256": "6c3525022aac73045b92b7d4628ecc798cfe849e8a46e0557bb810ff50cde468",
+    "bytes": 922666
+  },
+  "stages": {
+    "validate": {
+      "status": "fail",
+      "exitCode": 1,
+      "durationMs": null,
+      "command": [
+        "/home/kalin/.nvm/versions/node/v24.22.2/bin/node",
+        "/home/kalin/.agents/skills/archify/bin/archify.mjs",
+        "deliver",
+        "architecture",
+        "/home/kalin/work/blong/blong/docs/blong/draw/archify/software-factory.json",
+        "/home/kalin/work/blong/blong/docs/blong/static/diagrams/software-factory.html",
+        "--quality",
+        "showcase",
+        "--json"
+      ],
+      "receipt": {
+        "schemaVersion": 1,
+        "ok": false,
+        "command": "deliver",
+        "receiptId": "623da903-3be6-4d0a-882e-40777fdb1bc9",
+        "stage": "render",
+        "type": "architecture",
+        "input": "/home/kalin/work/blong/blong/docs/blong/draw/archify/software-factory.json",
+        "output": "/home/kalin/work/blong/blong/docs/blong/static/diagrams/software-factory.html",
+        "error": "Architecture layout validation failed:\n- [clean-flow/endpoint-side-direction] architecture connections[31] id \"failure\" \"person\" -> \"trace\" first segment 0 [488, 396] -> [508, 403] does not honor fromSide \"right\" — it must run horizontal rightward; keep automatic routing so the renderer can use a side-aware bridge, or set truthful fromSide/toSide with perpendicular via segments.\n- [composition/proper-crossing] showcase architecture connections[2] id \"start\" \"sessions\" -> \"agent\" crosses connections[31] id \"failure\" \"person\" -> \"trace\" at [508, 496] (segments 0 and 1) — if the authored route/via/fromSide/toSide are not required by the user, remove them so the renderer can re-plan; otherwise preserve that intent and adjust route/via or fromSide/toSide so the connections use separate corridors.",
+        "diagnostics": [
+          {
+            "code": "clean-flow/endpoint-side-direction",
+            "severity": "error",
+            "message": "[clean-flow/endpoint-side-direction] architecture connections[31] id \"failure\" \"person\" -> \"trace\" first segment 0 [488, 396] -> [508, 403] does not honor fromSide \"right\" — it must run horizontal rightward; keep automatic routing so the renderer can use a side-aware bridge, or set truthful fromSide/toSide with perpendicular via segments.",
+            "subject": {
+              "diagramType": "architecture",
+              "collection": "connections",
+              "index": 31,
+              "id": "failure",
+              "from": "person",
+              "to": "trace"
+            },
+            "evidence": {
+              "endpoint": "source",
+              "authoredField": "fromSide",
+              "sideOrigin": "authored",
+              "side": "right",
+              "segmentIndex": 0,
+              "from": [
+                488,
+                396
+              ],
+              "to": [
+                508,
+                403
+              ],
+              "expectedAxis": "horizontal",
+              "expectedDirection": "rightward"
+            },
+            "supportedFixes": [
+              "keep automatic routing so the renderer can use a side-aware bridge, or set truthful fromSide/toSide with perpendicular via segments"
+            ]
+          },
+          {
+            "code": "composition/proper-crossing",
+            "severity": "error",
+            "message": "[composition/proper-crossing] showcase architecture connections[2] id \"start\" \"sessions\" -> \"agent\" crosses connections[31] id \"failure\" \"person\" -> \"trace\" at [508, 496] (segments 0 and 1) — if the authored route/via/fromSide/toSide are not required by the user, remove them so the renderer can re-plan; otherwise preserve that intent and adjust route/via or fromSide/toSide so the connections use separate corridors.",
+            "subject": {
+              "diagramType": "architecture",
+              "collection": "connections",
+              "index": 2,
+              "id": "start",
+              "from": "sessions",
+              "to": "agent"
+            },
+            "evidence": {
+              "otherRelationship": {
+                "diagramType": "architecture",
+                "collection": "connections",
+                "index": 31,
+                "id": "failure",
+                "from": "person",
+                "to": "trace"
+              },
+              "point": [
+                508,
+                496
+              ],
+              "segmentIndex": 0,
+              "otherSegmentIndex": 1
+            },
+            "supportedFixes": [
+              "if the authored route/via/fromSide/toSide are not required by the user, remove them so the renderer can re-plan; otherwise preserve that intent and adjust route/via or fromSide/toSide so the connections use separate corridors"
+            ]
+          }
+        ],
+        "provenance": "failed",
+        "update": {
+          "status": "unavailable",
+          "installedVersion": null,
+          "availableVersion": null,
+          "releaseNotes": null,
+          "checkedAt": null,
+          "source": null,
+          "noticeRequired": false,
+          "noticeText": null,
+          "reason": "disabled"
+        }
+      },
+      "execution": "embedded-in-deliver"
+    },
+    "deliver": {
+      "status": "not-run",
+      "execution": "blocked-by-validate"
+    }
+  },
+  "browserCheck": {
+    "requested": true,
+    "ran": false
+  },
+  "diagnostics": [
+    {
+      "code": "clean-flow/endpoint-side-direction",
+      "severity": "error",
+      "message": "[clean-flow/endpoint-side-direction] architecture connections[31] id \"failure\" \"person\" -> \"trace\" first segment 0 [488, 396] -> [508, 403] does not honor fromSide \"right\" — it must run horizontal rightward; keep automatic routing so the renderer can use a side-aware bridge, or set truthful fromSide/toSide with perpendicular via segments.",
+      "subject": {
+        "diagramType": "architecture",
+        "collection": "connections",
+        "index": 31,
+        "id": "failure",
+        "from": "person",
+        "to": "trace"
+      },
+      "evidence": {
+        "endpoint": "source",
+        "authoredField": "fromSide",
+        "sideOrigin": "authored",
+        "side": "right",
+        "segmentIndex": 0,
+        "from": [
+          488,
+          396
+        ],
+        "to": [
+          508,
+          403
+        ],
+        "expectedAxis": "horizontal",
+        "expectedDirection": "rightward"
+      },
+      "supportedFixes": [
+        "keep automatic routing so the renderer can use a side-aware bridge, or set truthful fromSide/toSide with perpendicular via segments"
+      ]
+    },
+    {
+      "code": "composition/proper-crossing",
+      "severity": "error",
+      "message": "[composition/proper-crossing] showcase architecture connections[2] id \"start\" \"sessions\" -> \"agent\" crosses connections[31] id \"failure\" \"person\" -> \"trace\" at [508, 496] (segments 0 and 1) — if the authored route/via/fromSide/toSide are not required by the user, remove them so the renderer can re-plan; otherwise preserve that intent and adjust route/via or fromSide/toSide so the connections use separate corridors.",
+      "subject": {
+        "diagramType": "architecture",
+        "collection": "connections",
+        "index": 2,
+        "id": "start",
+        "from": "sessions",
+        "to": "agent"
+      },
+      "evidence": {
+        "otherRelationship": {
+          "diagramType": "architecture",
+          "collection": "connections",
+          "index": 31,
+          "id": "failure",
+          "from": "person",
+          "to": "trace"
+        },
+        "point": [
+          508,
+          496
+        ],
+        "segmentIndex": 0,
+        "otherSegmentIndex": 1
+      },
+      "supportedFixes": [
+        "if the authored route/via/fromSide/toSide are not required by the user, remove them so the renderer can re-plan; otherwise preserve that intent and adjust route/via or fromSide/toSide so the connections use separate corridors"
+      ]
+    }
+  ],
+  "evidence": {
+    "receipt": "/home/kalin/work/blong/blong/docs/blong/static/diagrams/review-r5/software-factory.finalize.json",
+    "summaryReceipt": "/home/kalin/work/blong/blong/docs/blong/static/diagrams/review-r5/software-factory.finalize-summary.json"
+  },
+  "visualReview": "not-requested",
+  "failedStage": "validate",
+  "finishedAt": "2026-12-02T22:55:14.136Z",
+  "durationMs": 261,
+  "update": {
+    "status": "update_available",
+    "installedVersion": "3.2.0",
+    "availableVersion": "3.3.4",
+    "releaseNotes": "https://github.com/tt-a1i/archify/releases/tag/v3.3.4",
+    "severity": "normal",
+    "summary": "Defaults Explainer to lightweight offer mode with opt-in proactive and opt-out on-demand, and links contributor card replies to archify.si.",
+    "checkedAt": "2026-12-02T19:14:24.605Z",
+    "source": "cache",
+    "noticeRequired": true,
+    "noticeText": "Archify update: 3.2.0 → 3.3.4. A previous check at 2026-12-02T19:14:24.605Z found a newer release. Release notes: https://github.com/tt-a1i/archify/releases/tag/v3.3.4. Would you like me to update Archify?",
+    "eventKey": "archify@sha256:5fe3dc8ea44ba520fb85bdd7ab7f0ceff6ee8c8957eef91d6540dc947d8c5f99"
+  }
+}

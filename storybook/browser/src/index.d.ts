@@ -9,8 +9,8 @@
  */
 export { BlongProvider, makeHandlerProxy, useBlong } from './context/BlongContext.js';
 export type { IBlongContextValue, IBlongPortalConfig, IBlongProviderProps, } from './context/BlongContext.js';
+export { ASSET_PATH, assetReference, assetSrc, type IAssetOptions, type IAssetReference, } from './blob/assetReference.js';
 export { useAppStore, type ITranslationBundle } from './state/appStore.js';
-export { assetReference, assetSrc, ASSET_PATH, type IAssetOptions, type IAssetReference, } from './blob/assetReference.js';
 export { useAction } from './hooks/useAction.js';
 export { useAsync } from './hooks/useAsync.js';
 export { useAuth } from './hooks/useAuth.js';
@@ -31,8 +31,6 @@ export { ActionButton } from './components/ActionButton/ActionButton.js';
 export { App, type IAppProps } from './components/App/App.js';
 export { Async } from './components/Async/Async.js';
 export { BlobImage, type IBlobImageProps } from './components/BlobImage/BlobImage.js';
-export { AssetWidget, type IAssetWidgetConfig } from './widgets/AssetWidget.js';
-export { assetIcon, assetIsImage } from './widgets/assetIcon.js';
 export { Button, type ButtonProps } from './components/Button/Button.js';
 export { Card } from './components/Card/Card.js';
 export { Commander, type ICommanderLevel, type ICommanderProps, type ICommanderSource, } from './components/Commander/Commander.js';
@@ -74,6 +72,10 @@ export { ThemeSwitcher, type IThemeSwitcherProps } from './components/ThemeSwitc
 export { ThumbIndex } from './components/ThumbIndex/ThumbIndex.js';
 export { bgLocale } from './primereact/locales.js';
 export { DEFAULT_DIAGRAM_RENDERER, DiagramViewer, getDiagramRenderer, listDiagramRenderers, MermaidRenderer, registerDiagramRenderer, type DiagramRenderer, type IDiagramRendererProps, type IDiagramViewerProps, } from './viewers/diagram/index.js';
+export { assetIcon, assetIsImage } from './widgets/assetIcon.js';
+export { AssetWidget, type IAssetWidgetConfig } from './widgets/AssetWidget.js';
+export { BlobImageWidget, type IBlobImageWidgetConfig } from './widgets/BlobImageWidget.js';
+export { DisplayWidget } from './widgets/DisplayWidget.js';
 export { Dropdown, InputText, Message, Password, type DropdownProps, type InputTextProps, type MessageProps, type PasswordProps, } from './primereact/index.js';
 export { DesignModeContext, DesignModeProvider } from './design/DesignModeContext.js';
 export { DesignToolbar } from './design/DesignToolbar.js';

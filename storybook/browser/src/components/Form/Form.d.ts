@@ -105,6 +105,13 @@ export interface IFormProps {
      * Set after the first run; undefined means no report has been run yet.
      */
     reportParams?: Record<string, unknown>;
+    /**
+     * Whether the browse page's detail panel is folded away (`@@D-1058`).
+     *
+     * The Editor owns the toolbar button and this component owns the context the Deck reads, so the
+     * flag is a prop here and a context field there.
+     */
+    detailHidden?: boolean;
 }
-export declare function Form({ schema, cards: cardsConfig, layout, layouts, value, onChange, onSubmit, readOnly, loading, serverErrors, id, checkPermission, dropdowns, onTableSelect, onLayoutChange, onDirtyChange, resetKey, rightPanel, methods, onFieldChange, editors, editorMode, editorLayout, reportMode, reportParams, }: IFormProps): import("react/jsx-runtime").JSX.Element;
+export declare function Form({ schema, cards: cardsConfig, layout, layouts, value, onChange, onSubmit, readOnly, loading, serverErrors, id, checkPermission, dropdowns, onTableSelect, onLayoutChange, onDirtyChange, resetKey, rightPanel, methods, onFieldChange, editors, editorMode, editorLayout, reportMode, reportParams, detailHidden, }: IFormProps): import("react/jsx-runtime").JSX.Element;
 //# sourceMappingURL=Form.d.ts.map

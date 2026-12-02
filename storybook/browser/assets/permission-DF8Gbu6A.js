@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-BCiCTKAo.js";function t(e,t){if(typeof e==`boolean`)return e;if(t==null)return!0;if(typeof t==`boolean`)return t;let r=n(t);for(let[t,i]of Object.entries(e))if(i===!0&&n(t)===r)return!0;return!1}var n;function r(){return(r=e((()=>{n=e=>e.toLowerCase().replaceAll(`.`,``)})))()}export{n,t as r,r as t};

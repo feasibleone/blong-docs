@@ -41,6 +41,24 @@ export interface IBlobImageProps {
     basePath?: IAssetOptions['basePath'];
     /** A test id, so a page test can find the element it rendered. */
     testId?: string;
+    /**
+     * Allow the picture to be replaced.
+     *
+     * The box keeps showing the picture it always did; hovering it reveals the edit affordance, and a
+     * click opens the dialog that uploads, links, captures or pastes a new one (@@D-842). A caller that
+     * passes no `onChange` cannot edit, so a read-only page says nothing about editing.
+     */
+    editable?: boolean;
+    /** Receives the new value — a `blob://` reference, a pasted URL, or `null` when cleared. */
+    onChange?: (value: string | null) => void;
+    /** The blob namespace an uploaded file is written to — the one the owning realm claimed. */
+    namespace?: string;
+    /** The scopes an upload is written with. */
+    scopes?: string[];
+    /** What the file picker offers; `image/*` when omitted. */
+    accept?: string;
+    /** The dialog's title; `Photograph` when omitted. */
+    dialogTitle?: string;
 }
-export declare function BlobImage({ value, name, size, shape, fit, alt, className, thumbnail, variant, infoMethod, basePath, testId, }: IBlobImageProps): import("react/jsx-runtime").JSX.Element;
+export declare function BlobImage({ value, name, size, shape, fit, alt, className, thumbnail, variant, infoMethod, basePath, testId, editable, onChange, namespace, scopes, accept, dialogTitle, }: IBlobImageProps): import("react/jsx-runtime").JSX.Element;
 //# sourceMappingURL=BlobImage.d.ts.map

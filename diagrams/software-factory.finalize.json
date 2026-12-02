@@ -1,0 +1,834 @@
+{
+  "schemaVersion": 1,
+  "ok": false,
+  "command": "finalize",
+  "status": "skipped",
+  "type": "architecture",
+  "quality": "showcase",
+  "startedAt": "2026-12-02T20:09:52.000Z",
+  "specification": {
+    "path": "/home/kalin/work/blong/blong/docs/blong/draw/archify/software-factory.json",
+    "sha256": "fbd2849e6b0c0aac219d538c0278a304ea4549983bb45943f242a45e5077d728",
+    "bytes": 18174
+  },
+  "artifact": {
+    "path": "/home/kalin/work/blong/blong/docs/blong/static/diagrams/software-factory.html",
+    "sha256": "c9be176a03733fdc1a59d56e418df48833ea7255652d598986700cba0ee1ba2c",
+    "bytes": 897649
+  },
+  "stages": {
+    "validate": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": null,
+      "execution": "embedded-in-deliver",
+      "command": [
+        "/home/kalin/.nvm/versions/node/v24.22.2/bin/node",
+        "/home/kalin/.agents/skills/archify/bin/archify.mjs",
+        "deliver",
+        "architecture",
+        "/home/kalin/work/blong/blong/docs/blong/draw/archify/software-factory.json",
+        "/home/kalin/work/blong/blong/docs/blong/static/diagrams/software-factory.html",
+        "--quality",
+        "showcase",
+        "--json"
+      ],
+      "receipt": {
+        "schemaVersion": 1,
+        "ok": true,
+        "command": "validate",
+        "specification": {
+          "sha256": "fbd2849e6b0c0aac219d538c0278a304ea4549983bb45943f242a45e5077d728",
+          "bytes": 18174
+        },
+        "validation": {
+          "checksPassed": 9,
+          "checkCount": 9,
+          "compositionProfile": "showcase",
+          "compositionStatus": "pass",
+          "errors": 0,
+          "warnings": 0
+        }
+      }
+    },
+    "deliver": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": 402,
+      "command": [
+        "/home/kalin/.nvm/versions/node/v24.22.2/bin/node",
+        "/home/kalin/.agents/skills/archify/bin/archify.mjs",
+        "deliver",
+        "architecture",
+        "/home/kalin/work/blong/blong/docs/blong/draw/archify/software-factory.json",
+        "/home/kalin/work/blong/blong/docs/blong/static/diagrams/software-factory.html",
+        "--quality",
+        "showcase",
+        "--json"
+      ],
+      "receipt": {
+        "schemaVersion": 1,
+        "receiptId": "5692bbdc-8bd8-4727-b8f5-b4ebf88cd15b",
+        "ok": true,
+        "command": "deliver",
+        "type": "architecture",
+        "input": "/home/kalin/work/blong/blong/docs/blong/draw/archify/software-factory.json",
+        "output": "/home/kalin/work/blong/blong/docs/blong/static/diagrams/software-factory.html",
+        "specification": {
+          "sha256": "fbd2849e6b0c0aac219d538c0278a304ea4549983bb45943f242a45e5077d728",
+          "bytes": 18174
+        },
+        "artifact": {
+          "sha256": "c9be176a03733fdc1a59d56e418df48833ea7255652d598986700cba0ee1ba2c",
+          "bytes": 897649
+        },
+        "validation": {
+          "checksPassed": 9,
+          "checkCount": 9,
+          "compositionProfile": "showcase",
+          "compositionStatus": "pass",
+          "errors": 0,
+          "warnings": 0
+        },
+        "update": {
+          "status": "unavailable",
+          "installedVersion": null,
+          "availableVersion": null,
+          "releaseNotes": null,
+          "checkedAt": null,
+          "source": null,
+          "noticeRequired": false,
+          "noticeText": null,
+          "reason": "disabled"
+        }
+      }
+    },
+    "check": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": 105,
+      "command": [
+        "/home/kalin/.nvm/versions/node/v24.22.2/bin/node",
+        "/home/kalin/.agents/skills/archify/bin/archify.mjs",
+        "check",
+        "/home/kalin/work/blong/blong/docs/blong/static/diagrams/software-factory.html",
+        "--require-provenance"
+      ],
+      "receipt": {
+        "ok": true,
+        "file": "/home/kalin/work/blong/blong/docs/blong/static/diagrams/software-factory.html",
+        "artifact": {
+          "sha256": "c9be176a03733fdc1a59d56e418df48833ea7255652d598986700cba0ee1ba2c",
+          "bytes": 897649
+        },
+        "checks": [
+          {
+            "name": "single_svg",
+            "ok": true,
+            "details": [
+              "found 1 <svg> block(s)"
+            ]
+          },
+          {
+            "name": "finite_svg",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "orthogonal_arrows",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "label_route_clearance",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "relationship_crossings",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "relationship_corridors",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "container_border_runs",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "route_rhythm",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "legend_clearance",
+            "ok": true,
+            "details": []
+          }
+        ],
+        "composition": {
+          "schemaVersion": 1,
+          "profile": "showcase",
+          "status": "pass",
+          "summary": {
+            "errors": 0,
+            "warnings": 0
+          },
+          "metrics": {
+            "properCrossings": 0,
+            "resolvedCrossovers": 13,
+            "ambiguousCorridors": 0,
+            "arrowheadCollisions": 0,
+            "containerBorderRuns": 0,
+            "labelRouteClearanceIssues": 0,
+            "labelCanvasOverflowIssues": 0,
+            "minLabelRouteClearance": 4.8,
+            "desktopReadabilityIssues": 0,
+            "viewportHeightIssues": 0,
+            "minProjectedNodeTextPx": 6.40952380952381,
+            "maxBends": 5,
+            "routesOverSuggestedBends": 6,
+            "maxStretch": 1.826,
+            "routesOverSuggestedStretch": 2,
+            "minSegmentPx": 8,
+            "minInteriorSegmentPx": 49,
+            "shortSegmentCount": 1,
+            "shortEndpointSegmentCount": 1,
+            "shortInteriorSegmentCount": 0,
+            "microSegmentCount": 0
+          },
+          "suggestedLimits": {
+            "bendsPerRelationship": 2,
+            "stretch": 1.35,
+            "segmentPx": 16,
+            "microSegmentPx": 8
+          },
+          "routeReview": {
+            "crossings": [
+              {
+                "left": {
+                  "id": "ticket",
+                  "from": "issues",
+                  "to": "agent",
+                  "label": "one ticket",
+                  "collectionIndex": 3,
+                  "artifactIndex": 4
+                },
+                "right": {
+                  "id": "live",
+                  "from": "kafka",
+                  "to": "sessions",
+                  "label": "the live transcript",
+                  "collectionIndex": 7,
+                  "artifactIndex": 8
+                },
+                "point": [
+                  548,
+                  188.7100000000093
+                ]
+              },
+              {
+                "left": {
+                  "id": "ticket",
+                  "from": "issues",
+                  "to": "agent",
+                  "label": "one ticket",
+                  "collectionIndex": 3,
+                  "artifactIndex": 4
+                },
+                "right": {
+                  "id": "read",
+                  "from": "pages",
+                  "to": "person",
+                  "label": "blong-dev ci",
+                  "collectionIndex": 23,
+                  "artifactIndex": 24
+                },
+                "point": [
+                  491.00000000000006,
+                  192
+                ]
+              },
+              {
+                "left": {
+                  "id": "turns",
+                  "from": "agent",
+                  "to": "mysql",
+                  "label": "every turn",
+                  "collectionIndex": 4,
+                  "artifactIndex": 5
+                },
+                "right": {
+                  "id": "feed",
+                  "from": "agent",
+                  "to": "kafka",
+                  "label": "the feed",
+                  "collectionIndex": 5,
+                  "artifactIndex": 6
+                },
+                "point": [
+                  704,
+                  128
+                ],
+                "sharedNode": "agent"
+              },
+              {
+                "left": {
+                  "id": "feed",
+                  "from": "agent",
+                  "to": "kafka",
+                  "label": "the feed",
+                  "collectionIndex": 5,
+                  "artifactIndex": 6
+                },
+                "right": {
+                  "id": "memory",
+                  "from": "agent",
+                  "to": "hindsight",
+                  "label": "memory search",
+                  "collectionIndex": 6,
+                  "artifactIndex": 7
+                },
+                "point": [
+                  690,
+                  128
+                ],
+                "sharedNode": "agent"
+              },
+              {
+                "left": {
+                  "id": "feed",
+                  "from": "agent",
+                  "to": "kafka",
+                  "label": "the feed",
+                  "collectionIndex": 5,
+                  "artifactIndex": 6
+                },
+                "right": {
+                  "id": "read",
+                  "from": "pages",
+                  "to": "person",
+                  "label": "blong-dev ci",
+                  "collectionIndex": 23,
+                  "artifactIndex": 24
+                },
+                "point": [
+                  796,
+                  248
+                ]
+              },
+              {
+                "left": {
+                  "id": "memory",
+                  "from": "agent",
+                  "to": "hindsight",
+                  "label": "memory search",
+                  "collectionIndex": 6,
+                  "artifactIndex": 7
+                },
+                "right": {
+                  "id": "live",
+                  "from": "kafka",
+                  "to": "sessions",
+                  "label": "the live transcript",
+                  "collectionIndex": 7,
+                  "artifactIndex": 8
+                },
+                "point": [
+                  576,
+                  302
+                ]
+              },
+              {
+                "left": {
+                  "id": "memory",
+                  "from": "agent",
+                  "to": "hindsight",
+                  "label": "memory search",
+                  "collectionIndex": 6,
+                  "artifactIndex": 7
+                },
+                "right": {
+                  "id": "read",
+                  "from": "pages",
+                  "to": "person",
+                  "label": "blong-dev ci",
+                  "collectionIndex": 23,
+                  "artifactIndex": 24
+                },
+                "point": [
+                  576,
+                  248
+                ]
+              },
+              {
+                "left": {
+                  "id": "live",
+                  "from": "kafka",
+                  "to": "sessions",
+                  "label": "the live transcript",
+                  "collectionIndex": 7,
+                  "artifactIndex": 8
+                },
+                "right": {
+                  "id": "ask",
+                  "from": "agent",
+                  "to": "slack",
+                  "label": "blong-ask: askHuman",
+                  "collectionIndex": 8,
+                  "artifactIndex": 9
+                },
+                "point": [
+                  548.3846153846154,
+                  297
+                ]
+              },
+              {
+                "left": {
+                  "id": "live",
+                  "from": "kafka",
+                  "to": "sessions",
+                  "label": "the live transcript",
+                  "collectionIndex": 7,
+                  "artifactIndex": 8
+                },
+                "right": {
+                  "id": "read",
+                  "from": "pages",
+                  "to": "person",
+                  "label": "blong-dev ci",
+                  "collectionIndex": 23,
+                  "artifactIndex": 24
+                },
+                "point": [
+                  548,
+                  248
+                ]
+              },
+              {
+                "left": {
+                  "id": "ask",
+                  "from": "agent",
+                  "to": "slack",
+                  "label": "blong-ask: askHuman",
+                  "collectionIndex": 8,
+                  "artifactIndex": 9
+                },
+                "right": {
+                  "id": "read",
+                  "from": "pages",
+                  "to": "person",
+                  "label": "blong-dev ci",
+                  "collectionIndex": 23,
+                  "artifactIndex": 24
+                },
+                "point": [
+                  564,
+                  248
+                ]
+              },
+              {
+                "left": {
+                  "id": "work-b",
+                  "from": "agent",
+                  "to": "runtimeB",
+                  "label": "one ticket",
+                  "collectionIndex": 12,
+                  "artifactIndex": 13
+                },
+                "right": {
+                  "id": "read",
+                  "from": "pages",
+                  "to": "person",
+                  "label": "blong-dev ci",
+                  "collectionIndex": 23,
+                  "artifactIndex": 24
+                },
+                "point": [
+                  868,
+                  248
+                ]
+              },
+              {
+                "left": {
+                  "id": "token-a",
+                  "from": "runtimeA",
+                  "to": "deepseek",
+                  "label": "BYOK token A",
+                  "collectionIndex": 15,
+                  "artifactIndex": 16
+                },
+                "right": {
+                  "id": "read",
+                  "from": "pages",
+                  "to": "person",
+                  "label": "blong-dev ci",
+                  "collectionIndex": 23,
+                  "artifactIndex": 24
+                },
+                "point": [
+                  1104,
+                  247.99999999999997
+                ]
+              },
+              {
+                "left": {
+                  "id": "push",
+                  "from": "actions",
+                  "to": "registry",
+                  "label": "push",
+                  "collectionIndex": 19,
+                  "artifactIndex": 20
+                },
+                "right": {
+                  "id": "storybook",
+                  "from": "actions",
+                  "to": "chromatic",
+                  "label": "every PR",
+                  "collectionIndex": 20,
+                  "artifactIndex": 21
+                },
+                "point": [
+                  1528,
+                  128
+                ],
+                "sharedNode": "actions"
+              }
+            ],
+            "detours": [
+              {
+                "relationship": {
+                  "id": "plan",
+                  "from": "person",
+                  "to": "issues",
+                  "label": "blong-plan",
+                  "collectionIndex": 1,
+                  "artifactIndex": 2
+                },
+                "bends": 3,
+                "stretch": 1.205
+              },
+              {
+                "relationship": {
+                  "id": "feed",
+                  "from": "agent",
+                  "to": "kafka",
+                  "label": "the feed",
+                  "collectionIndex": 5,
+                  "artifactIndex": 6
+                },
+                "bends": 3,
+                "stretch": 1.163,
+                "directCorridorBlockers": [
+                  {
+                    "id": "mysql",
+                    "label": "MySQL",
+                    "box": [
+                      608,
+                      160,
+                      164,
+                      64
+                    ]
+                  }
+                ]
+              },
+              {
+                "relationship": {
+                  "id": "memory",
+                  "from": "agent",
+                  "to": "hindsight",
+                  "label": "memory search",
+                  "collectionIndex": 6,
+                  "artifactIndex": 7
+                },
+                "bends": 4,
+                "stretch": 1.826,
+                "directCorridorBlockers": [
+                  {
+                    "id": "mysql",
+                    "label": "MySQL",
+                    "box": [
+                      608,
+                      160,
+                      164,
+                      64
+                    ]
+                  },
+                  {
+                    "id": "kafka",
+                    "label": "Kafka",
+                    "box": [
+                      608,
+                      270,
+                      164,
+                      64
+                    ]
+                  }
+                ]
+              },
+              {
+                "relationship": {
+                  "id": "storybook",
+                  "from": "actions",
+                  "to": "chromatic",
+                  "label": "every PR",
+                  "collectionIndex": 20,
+                  "artifactIndex": 21
+                },
+                "bends": 3,
+                "stretch": 1.171,
+                "directCorridorBlockers": [
+                  {
+                    "id": "registry",
+                    "label": "Image registry",
+                    "box": [
+                      1460,
+                      160,
+                      164,
+                      64
+                    ]
+                  }
+                ]
+              },
+              {
+                "relationship": {
+                  "id": "traces",
+                  "from": "actions",
+                  "to": "trace",
+                  "label": "a trace",
+                  "collectionIndex": 21,
+                  "artifactIndex": 22
+                },
+                "bends": 4,
+                "stretch": 1.688,
+                "directCorridorBlockers": [
+                  {
+                    "id": "registry",
+                    "label": "Image registry",
+                    "box": [
+                      1460,
+                      160,
+                      164,
+                      64
+                    ]
+                  },
+                  {
+                    "id": "chromatic",
+                    "label": "Chromatic",
+                    "box": [
+                      1460,
+                      270,
+                      164,
+                      64
+                    ]
+                  }
+                ]
+              },
+              {
+                "relationship": {
+                  "id": "read",
+                  "from": "pages",
+                  "to": "person",
+                  "label": "blong-dev ci",
+                  "collectionIndex": 23,
+                  "artifactIndex": 24
+                },
+                "bends": 5,
+                "stretch": 1.136,
+                "directCorridorBlockers": [
+                  {
+                    "id": "issues",
+                    "label": "Plan issues",
+                    "box": [
+                      324,
+                      160,
+                      164,
+                      64
+                    ]
+                  },
+                  {
+                    "id": "mysql",
+                    "label": "MySQL",
+                    "box": [
+                      608,
+                      160,
+                      164,
+                      64
+                    ]
+                  },
+                  {
+                    "id": "backendsA",
+                    "label": "k3d dev-cluster",
+                    "box": [
+                      892,
+                      160,
+                      164,
+                      64
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "leadingSpace": {
+            "measured": false,
+            "reviewSuggested": false
+          },
+          "desktopReadability": {
+            "budgetBasis": "recognized-declared-wide",
+            "readerContract": "declared-wide-v1",
+            "availableDiagramWidth": 1346,
+            "actualBudgetPx": 1346,
+            "actualReaderWidth": 1376,
+            "desiredReaderWidth": 1605,
+            "viewportCap": 1376,
+            "limit": "viewport-cap",
+            "requestedTargetPx": 7.5,
+            "requestedTargetMet": false,
+            "hardFloorPx": 6,
+            "hardFloorMet": true,
+            "minimumOwner": {
+              "kind": "edge",
+              "id": "compose",
+              "from": "person",
+              "to": "sessions"
+            },
+            "minimumSourceTextPx": 8,
+            "minimumProjectedTextPx": 6.40952380952381,
+            "semanticTextCount": 71
+          },
+          "issues": []
+        },
+        "provenance": "current",
+        "deliveryReceiptId": "5692bbdc-8bd8-4727-b8f5-b4ebf88cd15b"
+      }
+    },
+    "browser-check": {
+      "status": "skipped",
+      "exitCode": 2,
+      "durationMs": 13,
+      "command": [
+        "/home/kalin/.nvm/versions/node/v24.22.2/bin/node",
+        "/home/kalin/.agents/skills/archify/bin/archify.mjs",
+        "browser-check",
+        "/home/kalin/work/blong/blong/docs/blong/static/diagrams/software-factory.html",
+        "--json",
+        "--require-provenance"
+      ],
+      "execution": "in-process",
+      "receipt": {
+        "schemaVersion": 1,
+        "ok": false,
+        "command": "browser-check",
+        "evidenceKind": "automated-browser",
+        "status": "skipped",
+        "visualReview": "not-requested",
+        "provenance": "current",
+        "deliveryReceiptId": "5692bbdc-8bd8-4727-b8f5-b4ebf88cd15b",
+        "artifact": {
+          "path": "/home/kalin/work/blong/blong/docs/blong/static/diagrams/software-factory.html",
+          "sha256": "c9be176a03733fdc1a59d56e418df48833ea7255652d598986700cba0ee1ba2c",
+          "bytes": 897649
+        },
+        "state": {
+          "detail": "read",
+          "motion": "still"
+        },
+        "chrome": {
+          "status": "unavailable",
+          "executable": null
+        },
+        "diagnostics": [
+          {
+            "code": "viewer/chrome-unavailable",
+            "severity": "warning",
+            "message": "No supported browser found. Install Chrome/Chromium (or Microsoft Edge), or set ARCHIFY_CHROME to its executable path.",
+            "subject": {
+              "artifact": "/home/kalin/work/blong/blong/docs/blong/static/diagrams/software-factory.html"
+            },
+            "evidence": {
+              "executable": null
+            },
+            "supportedFixes": [
+              "set ARCHIFY_CHROME to a Chrome/Chromium executable (or Microsoft Edge) and rerun browser-check"
+            ]
+          }
+        ],
+        "containment": {
+          "status": "skipped",
+          "policy": "fit-or-reader-declared-readable-vertical-scroll",
+          "viewports": []
+        },
+        "themeStates": {
+          "status": "skipped",
+          "viewports": []
+        },
+        "readability": {
+          "status": "skipped",
+          "minimumProjectedNodeTextPx": 6,
+          "viewports": []
+        },
+        "viewerChrome": {
+          "status": "skipped",
+          "viewports": []
+        },
+        "captures": {
+          "status": "not-requested",
+          "screenshots": [],
+          "contactSheet": null
+        },
+        "sidecars": {
+          "receipt": "software-factory.browser-check.json",
+          "files": []
+        },
+        "error": "No supported browser found. Install Chrome/Chromium (or Microsoft Edge), or set ARCHIFY_CHROME to its executable path."
+      }
+    }
+  },
+  "browserCheck": {
+    "requested": true,
+    "ran": false
+  },
+  "diagnostics": [
+    {
+      "code": "viewer/chrome-unavailable",
+      "severity": "warning",
+      "message": "No supported browser found. Install Chrome/Chromium (or Microsoft Edge), or set ARCHIFY_CHROME to its executable path.",
+      "subject": {
+        "artifact": "/home/kalin/work/blong/blong/docs/blong/static/diagrams/software-factory.html"
+      },
+      "evidence": {
+        "executable": null
+      },
+      "supportedFixes": [
+        "set ARCHIFY_CHROME to a Chrome/Chromium executable (or Microsoft Edge) and rerun browser-check"
+      ]
+    }
+  ],
+  "evidence": {
+    "receipt": "/home/kalin/work/blong/blong/docs/blong/static/diagrams/software-factory.finalize.json",
+    "summaryReceipt": "/home/kalin/work/blong/blong/docs/blong/static/diagrams/software-factory.finalize-summary.json",
+    "browserCheckReceipt": "/home/kalin/work/blong/blong/docs/blong/static/diagrams/software-factory.browser-check.json"
+  },
+  "visualReview": "not-requested",
+  "failedStage": "browser-check",
+  "finishedAt": "2026-12-02T20:09:52.581Z",
+  "durationMs": 580,
+  "update": {
+    "status": "update_available",
+    "installedVersion": "3.2.0",
+    "availableVersion": "3.3.4",
+    "releaseNotes": "https://github.com/tt-a1i/archify/releases/tag/v3.3.4",
+    "severity": "normal",
+    "summary": "Defaults Explainer to lightweight offer mode with opt-in proactive and opt-out on-demand, and links contributor card replies to archify.si.",
+    "checkedAt": "2026-12-02T19:14:24.605Z",
+    "source": "cache",
+    "noticeRequired": true,
+    "noticeText": "Archify update: 3.2.0 → 3.3.4. A previous check at 2026-12-02T19:14:24.605Z found a newer release. Release notes: https://github.com/tt-a1i/archify/releases/tag/v3.3.4. Would you like me to update Archify?",
+    "eventKey": "archify@sha256:5fe3dc8ea44ba520fb85bdd7ab7f0ceff6ee8c8957eef91d6540dc947d8c5f99"
+  }
+}

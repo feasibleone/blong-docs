@@ -55,6 +55,12 @@ export interface IBrowseModelOptions {
     /** Optional search text to type before taking the screenshot (filters table rows). */
     searchText?: string;
     /**
+     * Select the first row before capturing, so the page's details panel is in the
+     * picture. A browse page shows the selected record beside the table; a capture
+     * of the table alone says nothing about it.
+     */
+    selectRow?: boolean;
+    /**
      * Navigator node (its label) to select before searching, for a browse table
      * that declares `widget.master`: the table lists only the selected node's
      * rows, so a record in another branch is invisible to the filter.

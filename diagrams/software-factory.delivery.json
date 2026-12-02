@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "8531680c-aff0-48ac-b5be-eb52c1446532",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "/home/kalin/work/blong/blong/docs/blong/draw/archify/software-factory.json",
+  "output": "/home/kalin/work/blong/blong/docs/blong/static/diagrams/software-factory.html",
+  "specification": {
+    "sha256": "d5cf9bd814838808914be14fc09bc0e4af8f8aa2d4f4203dab8b6a376c1eac86",
+    "bytes": 23080
+  },
+  "artifact": {
+    "sha256": "332a37a6e532f996a38220063cf3d1e43bceac2b83dfe3029504e86cc8a6ef33",
+    "bytes": 924633
+  }
+}
