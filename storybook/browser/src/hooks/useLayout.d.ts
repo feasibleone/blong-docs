@@ -1,4 +1,4 @@
-import { ICardConfig, IEnrichedSchema, ISplitLayoutConfig, ISplitLayoutPanel, ITabLayoutConfig, LayoutConfig } from '@feasibleone/blong';
+import { ICardConfig, IEnrichedSchema, IFieldOverride, ISplitLayoutConfig, ISplitLayoutPanel, ITabLayoutConfig, LayoutConfig } from '@feasibleone/blong';
 export type { FlatLayoutConfig, ISplitLayoutConfig, LayoutConfig } from '@feasibleone/blong';
 /** Minimal shape of a custom editor that useLayout needs to know about */
 interface IEditorDef {
@@ -16,6 +16,14 @@ export interface IResolvedCard {
      * Key is 'fieldName#id' (e.g. 'table#table1'); value is the column list.
      */
     columnOverrides?: Record<string, string[]>;
+    /**
+     * Per-entry overrides of how a field draws here.
+     *
+     * The schema is the default; an entry object may change part of it for this occurrence — a
+     * panel that names no field, a card that draws a widget differently — and the key is the same
+     * 'fieldName#id' the column overrides use, so two occurrences of one property cannot collide.
+     */
+    fieldOverrides?: Record<string, IFieldOverride>;
 }
 /** A resolved tab/step */
 export interface IResolvedTab {

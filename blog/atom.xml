@@ -2,11 +2,234 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
     <id>http://blong.feasible.one/blog</id>
     <title>Blong Blog</title>
-    <updated>2026-12-02T00:00:00.000Z</updated>
+    <updated>2026-12-20T00:00:00.000Z</updated>
     <generator>https://github.com/jpmonette/feed</generator>
     <link rel="alternate" href="http://blong.feasible.one/blog"/>
     <subtitle>Blong Blog</subtitle>
     <icon>http://blong.feasible.one/img/favicon.ico</icon>
+    <entry>
+        <title type="html"><![CDATA[The whole record, one round trip]]></title>
+        <id>http://blong.feasible.one/blog/the-whole-record-in-one-round-trip</id>
+        <link href="http://blong.feasible.one/blog/the-whole-record-in-one-round-trip"/>
+        <updated>2026-12-20T00:00:00.000Z</updated>
+        <summary type="html"><![CDATA[A save button looks like one action. Behind it, a page that edits a record with child rows usually]]></summary>
+        <content type="html"><![CDATA[<p>A save button looks like one action. Behind it, a page that edits a record with child rows usually
+runs a small string of statements: insert the main row, insert the children that are new, update the
+ones that changed, delete the ones that went away, then read everything back. Each statement is a
+network round trip. If the writes must be atomic, the transaction stays open while the client sends
+them one at a time, and the locks wait for the conversation to finish.</p>
+<p>Multi-crud puts that sequence where the data is. The application sends one JSON payload — the main
+object plus only the child rows that changed — and a generated stored procedure performs all the
+writes in one transaction and returns the refreshed aggregate. Stored procedures were always part of
+the plan; what is new is that knex builds them from the table declarations, so a future dialect does
+not mean hand-maintaining another procedure for every model.</p>
+<h2 class="anchor anchorTargetStickyNavbar_l5nE" id="one-save-is-never-one-row">One save is never one row<a href="http://blong.feasible.one/blog/the-whole-record-in-one-round-trip#one-save-is-never-one-row" class="hash-link" aria-label="Direct link to One save is never one row" title="Direct link to One save is never one row" translate="no">​</a></h2>
+<p>An edit page shows one record, but the record owns rows elsewhere. In the worked example the athlete
+page edits the athlete together with participations, campaigns and qualifications. A save might add
+two participations, withdraw one and delete a campaign — all from one click.</p>
+<p>The contract is deliberately small. Reads return the aggregate with the main object and the related
+tables as sibling keys:</p>
+<div class="language-json codeBlockContainer_St0r theme-code-block" style="--prism-color:#000000;--prism-background-color:#ffffff"><div class="codeBlockContent_kRlz"><pre tabindex="0" class="prism-code language-json codeBlock_quga thin-scrollbar" style="color:#000000;background-color:#ffffff"><code class="codeBlockLines_k23V"><div class="token-line" style="color:#000000"><span class="token punctuation" style="color:rgb(4, 81, 165)">{</span><span class="token plain"></span><br></div><div class="token-line" style="color:#000000"><span class="token plain">    </span><span class="token property">"athlete"</span><span class="token operator" style="color:rgb(0, 0, 0)">:</span><span class="token plain"> </span><span class="token punctuation" style="color:rgb(4, 81, 165)">{</span><span class="token property">"athleteId"</span><span class="token operator" style="color:rgb(0, 0, 0)">:</span><span class="token plain"> </span><span class="token string" style="color:rgb(163, 21, 21)">"…"</span><span class="token punctuation" style="color:rgb(4, 81, 165)">,</span><span class="token plain"> </span><span class="token property">"athleteStatus"</span><span class="token operator" style="color:rgb(0, 0, 0)">:</span><span class="token plain"> </span><span class="token string" style="color:rgb(163, 21, 21)">"active"</span><span class="token punctuation" style="color:rgb(4, 81, 165)">}</span><span class="token punctuation" style="color:rgb(4, 81, 165)">,</span><span class="token plain"></span><br></div><div class="token-line" style="color:#000000"><span class="token plain">    </span><span class="token property">"participation"</span><span class="token operator" style="color:rgb(0, 0, 0)">:</span><span class="token plain"> </span><span class="token punctuation" style="color:rgb(4, 81, 165)">[</span><span class="token punctuation" style="color:rgb(4, 81, 165)">{</span><span class="token property">"participationId"</span><span class="token operator" style="color:rgb(0, 0, 0)">:</span><span class="token plain"> </span><span class="token string" style="color:rgb(163, 21, 21)">"01J…"</span><span class="token punctuation" style="color:rgb(4, 81, 165)">,</span><span class="token plain"> </span><span class="token property">"participationStatus"</span><span class="token operator" style="color:rgb(0, 0, 0)">:</span><span class="token plain"> </span><span class="token string" style="color:rgb(163, 21, 21)">"confirmed"</span><span class="token punctuation" style="color:rgb(4, 81, 165)">}</span><span class="token punctuation" style="color:rgb(4, 81, 165)">]</span><span class="token punctuation" style="color:rgb(4, 81, 165)">,</span><span class="token plain"></span><br></div><div class="token-line" style="color:#000000"><span class="token plain">    </span><span class="token property">"campaign"</span><span class="token operator" style="color:rgb(0, 0, 0)">:</span><span class="token plain"> </span><span class="token punctuation" style="color:rgb(4, 81, 165)">[</span><span class="token punctuation" style="color:rgb(4, 81, 165)">]</span><span class="token punctuation" style="color:rgb(4, 81, 165)">,</span><span class="token plain"></span><br></div><div class="token-line" style="color:#000000"><span class="token plain">    </span><span class="token property">"qualification"</span><span class="token operator" style="color:rgb(0, 0, 0)">:</span><span class="token plain"> </span><span class="token punctuation" style="color:rgb(4, 81, 165)">[</span><span class="token punctuation" style="color:rgb(4, 81, 165)">]</span><span class="token plain"></span><br></div><div class="token-line" style="color:#000000"><span class="token plain"></span><span class="token punctuation" style="color:rgb(4, 81, 165)">}</span><br></div></code></pre></div></div>
+<p>Writes keep the main object complete and send only the tables that changed, each as a change
+envelope:</p>
+<div class="language-json codeBlockContainer_St0r theme-code-block" style="--prism-color:#000000;--prism-background-color:#ffffff"><div class="codeBlockContent_kRlz"><pre tabindex="0" class="prism-code language-json codeBlock_quga thin-scrollbar" style="color:#000000;background-color:#ffffff"><code class="codeBlockLines_k23V"><div class="token-line" style="color:#000000"><span class="token punctuation" style="color:rgb(4, 81, 165)">{</span><span class="token plain"></span><br></div><div class="token-line" style="color:#000000"><span class="token plain">    </span><span class="token property">"athlete"</span><span class="token operator" style="color:rgb(0, 0, 0)">:</span><span class="token plain"> </span><span class="token punctuation" style="color:rgb(4, 81, 165)">{</span><span class="token property">"athleteId"</span><span class="token operator" style="color:rgb(0, 0, 0)">:</span><span class="token plain"> </span><span class="token string" style="color:rgb(163, 21, 21)">"…"</span><span class="token punctuation" style="color:rgb(4, 81, 165)">,</span><span class="token plain"> </span><span class="token property">"athleteStatus"</span><span class="token operator" style="color:rgb(0, 0, 0)">:</span><span class="token plain"> </span><span class="token string" style="color:rgb(163, 21, 21)">"active"</span><span class="token punctuation" style="color:rgb(4, 81, 165)">}</span><span class="token punctuation" style="color:rgb(4, 81, 165)">,</span><span class="token plain"></span><br></div><div class="token-line" style="color:#000000"><span class="token plain">    </span><span class="token property">"participation"</span><span class="token operator" style="color:rgb(0, 0, 0)">:</span><span class="token plain"> </span><span class="token punctuation" style="color:rgb(4, 81, 165)">{</span><span class="token plain"></span><br></div><div class="token-line" style="color:#000000"><span class="token plain">        </span><span class="token property">"added"</span><span class="token operator" style="color:rgb(0, 0, 0)">:</span><span class="token plain"> </span><span class="token punctuation" style="color:rgb(4, 81, 165)">[</span><span class="token punctuation" style="color:rgb(4, 81, 165)">{</span><span class="token property">"editionId"</span><span class="token operator" style="color:rgb(0, 0, 0)">:</span><span class="token plain"> </span><span class="token string" style="color:rgb(163, 21, 21)">"…"</span><span class="token punctuation" style="color:rgb(4, 81, 165)">,</span><span class="token plain"> </span><span class="token property">"sportId"</span><span class="token operator" style="color:rgb(0, 0, 0)">:</span><span class="token plain"> </span><span class="token string" style="color:rgb(163, 21, 21)">"…"</span><span class="token punctuation" style="color:rgb(4, 81, 165)">,</span><span class="token plain"> </span><span class="token property">"participationStatus"</span><span class="token operator" style="color:rgb(0, 0, 0)">:</span><span class="token plain"> </span><span class="token string" style="color:rgb(163, 21, 21)">"planned"</span><span class="token punctuation" style="color:rgb(4, 81, 165)">}</span><span class="token punctuation" style="color:rgb(4, 81, 165)">]</span><span class="token punctuation" style="color:rgb(4, 81, 165)">,</span><span class="token plain"></span><br></div><div class="token-line" style="color:#000000"><span class="token plain">        </span><span class="token property">"edited"</span><span class="token operator" style="color:rgb(0, 0, 0)">:</span><span class="token plain"> </span><span class="token punctuation" style="color:rgb(4, 81, 165)">[</span><span class="token punctuation" style="color:rgb(4, 81, 165)">{</span><span class="token property">"participationId"</span><span class="token operator" style="color:rgb(0, 0, 0)">:</span><span class="token plain"> </span><span class="token string" style="color:rgb(163, 21, 21)">"01J…"</span><span class="token punctuation" style="color:rgb(4, 81, 165)">,</span><span class="token plain"> </span><span class="token property">"participationStatus"</span><span class="token operator" style="color:rgb(0, 0, 0)">:</span><span class="token plain"> </span><span class="token string" style="color:rgb(163, 21, 21)">"withdrawn"</span><span class="token punctuation" style="color:rgb(4, 81, 165)">}</span><span class="token punctuation" style="color:rgb(4, 81, 165)">]</span><span class="token punctuation" style="color:rgb(4, 81, 165)">,</span><span class="token plain"></span><br></div><div class="token-line" style="color:#000000"><span class="token plain">        </span><span class="token property">"deleted"</span><span class="token operator" style="color:rgb(0, 0, 0)">:</span><span class="token plain"> </span><span class="token punctuation" style="color:rgb(4, 81, 165)">[</span><span class="token string" style="color:rgb(163, 21, 21)">"01J…"</span><span class="token punctuation" style="color:rgb(4, 81, 165)">]</span><span class="token plain"></span><br></div><div class="token-line" style="color:#000000"><span class="token plain">    </span><span class="token punctuation" style="color:rgb(4, 81, 165)">}</span><span class="token plain"></span><br></div><div class="token-line" style="color:#000000"><span class="token plain"></span><span class="token punctuation" style="color:rgb(4, 81, 165)">}</span><br></div></code></pre></div></div>
+<p>An omitted table is unchanged. The model declares which tables belong to the record in <code>details</code>,
+and reuses each related model's schema and cards rather than describing the fields again. That
+declaration is the model system's automation of a more general idea: multi-crud is the pattern for
+editing several tables atomically, and the athlete profile handler calls the same generated
+procedure directly because its person half lives in another realm.</p>
+<h2 class="anchor anchorTargetStickyNavbar_l5nE" id="put-the-transaction-where-the-data-is">Put the transaction where the data is<a href="http://blong.feasible.one/blog/the-whole-record-in-one-round-trip#put-the-transaction-where-the-data-is" class="hash-link" aria-label="Direct link to Put the transaction where the data is" title="Direct link to Put the transaction where the data is" translate="no">​</a></h2>
+<!-- -->
+<p>In the first picture the individual statements are cheap and the gaps between them are not: every
+arrow crosses the network, and the transaction and its locks last as long as the whole exchange. In
+the second there is one call carrying only data. The procedure turns the JSON into row sources
+(<code>JSON_TABLE</code> on MySQL), performs the inserts, updates and deletes under one transaction, and
+returns two resultsets per involved table: an odd metadata row naming the table and operation, then
+an even data resultset with its rows. The adapter assembles those pairs into the same aggregate the
+read returns.</p>
+<p>Three things travel with the call instead of being re-implemented in each handler:</p>
+<ul>
+<li class=""><strong>The scope.</strong> The server generated the missing keys and stamped the foreign key; the procedure
+scopes every edited or deleted row to the host key. A client cannot move a row to another record
+or touch a row it does not own.</li>
+<li class=""><strong>The rollback.</strong> A <code>DECLARE EXIT HANDLER</code> rolls the transaction back and returns a reserved
+<code>__error</code> pair instead of leaving half the aggregate written.</li>
+<li class=""><strong>The provenance.</strong> Tables that declare audit columns get them stamped from the database clock and
+the caller's actor; caller-supplied audit values are ignored. No page code touches them.</li>
+</ul>
+<p>The procedure itself is generated during schema sync, after the tables and constraints, from the
+same TypeBox declarations that created those tables. Its <code>.sql</code> artifact is written beside the model
+(a deterministic file with no timestamps, tracked in git and rewritten only when the body changes),
+so what the database runs is still something a reviewer can read in a diff.</p>
+<h2 class="anchor anchorTargetStickyNavbar_l5nE" id="stored-procedures-were-always-on-the-map">Stored procedures were always on the map<a href="http://blong.feasible.one/blog/the-whole-record-in-one-round-trip#stored-procedures-were-always-on-the-map" class="hash-link" aria-label="Direct link to Stored procedures were always on the map" title="Direct link to Stored procedures were always on the map" translate="no">​</a></h2>
+<p>It is worth being clear that this is not a sudden discovery. The declarative schema design was built
+around a spectrum: auto-bound CRUD for a plain table, <code>.sql</code> procedure files for logic that belongs
+in the database — exposed as synthetic handlers through the same dispatch as everything else — and
+TypeScript handlers when the logic outgrows SQL. The old question, "why not store procedures for
+everything?", was a warning that hand-written procedures are hard to test, version and refactor. It
+was never a rejection of the database doing the work.</p>
+<p>Multi-crud removes the reason for the warning rather than overriding it. Nobody writes the aggregate
+procedure by hand: schema sync derives it from the model and table declarations, and the rules it
+enforces (keys, foreign key, scope, audit) live once in the generator. Hand-written procedures
+remain for logic that is genuinely bespoke.</p>
+<h2 class="anchor anchorTargetStickyNavbar_l5nE" id="why-knex-is-the-interesting-part">Why knex is the interesting part<a href="http://blong.feasible.one/blog/the-whole-record-in-one-round-trip#why-knex-is-the-interesting-part" class="hash-link" aria-label="Direct link to Why knex is the interesting part" title="Direct link to Why knex is the interesting part" translate="no">​</a></h2>
+<p>The tempting way to get here would be a MySQL procedure template, copied and edited per model — and
+then a second copy for the next database. That is exactly the maintenance problem the schema layer
+was built to avoid.</p>
+<p>Knex is already the adapter's query builder and schema abstraction, so the procedure builder uses
+the same vocabulary. It records ordinary knex query builders the way a <code>knex.transaction(trx =&gt; …)</code>
+callback receives a scoped builder, compiles each recorded operation with <code>toSQL()</code>, inlines its
+bindings as safe SQL literals (a <code>CREATE PROCEDURE</code> body cannot carry <code>?</code> markers), and emits one
+deterministic <code>CREATE PROCEDURE</code> wrapped in a transaction and an error handler. The model generator
+resolves tables and columns from the collected <code>meta/type/schema.ts</code> definitions and builds its
+chain through that same builder.</p>
+<p>Today the generated procedure body is still MySQL-specific: <code>JSON_TABLE</code>, <code>SIGNAL</code>, <code>FROM_BASE64</code>
+and procedure DDL are MySQL's answers, and the generator emits them. The change that matters is that
+they are generated from declarations through the builder rather than copied by hand per model. The
+model resolution and payload contract are shared, so a second database becomes a dialect backend
+that renders those dialect-specific parts — not a second hand-maintained procedure for every model.</p>
+<h2 class="anchor anchorTargetStickyNavbar_l5nE" id="what-it-buys-and-what-is-still-ahead">What it buys, and what is still ahead<a href="http://blong.feasible.one/blog/the-whole-record-in-one-round-trip#what-it-buys-and-what-is-still-ahead" class="hash-link" aria-label="Direct link to What it buys, and what is still ahead" title="Direct link to What it buys, and what is still ahead" translate="no">​</a></h2>
+<table><thead><tr><th>Working today</th><th>Next</th></tr></thead><tbody><tr><td>One call and one transaction for the main table and its related tables</td><td>More operations: <code>remove</code>, <code>find</code>/<code>report</code>, <code>scan</code>, <code>merge</code> and bulk methods</td></tr><tr><td>Keys, foreign keys, row scope and audit columns handled once in the generated procedure</td><td>Richer shapes: composite keys, several foreign keys per detail, keyed-by-PK maps, nested details</td></tr><tr><td>Deterministic <code>.sql</code> artifact tracked beside the model and synced only when it differs</td><td>Better error handling: typed domain errors, per-row validation results, preserved SQL state and errno</td></tr><tr><td>Opt-in per model with a verified fallback to the inline path when the procedure is missing</td><td>More dialects through a knex-backed dialect layer (PostgreSQL, MSSQL, SQLite)</td></tr><tr><td>Golden SQL tests and a real-MySQL round trip covering generation, execution and rollback</td><td>Cross-realm atomicity; shared preparation path with the profile helper; drift checks and hot reload</td></tr></tbody></table>
+<p>The audit-column work (issue 479) shows the direction clearly. It added four automatic columns to a
+table with one declaration and taught the generic write path to fill them; multi-crud now does the
+same from the generated procedure, with no page code involved. Every future convention — a version
+column for optimistic concurrency, a soft-delete marker, a procedure drift check — can follow the
+same route.</p>
+<p>The current scope is deliberately narrow: one main table, a single-column key per table, one foreign
+key per detail, <code>get</code>/<code>add</code>/<code>edit</code> only, and no cross-realm writes inside the transaction. The
+athlete's party write stays outside the sport transaction for now. Those are boundaries, not
+surprises; the foundation is in place to move them one at a time.</p>
+<h2 class="anchor anchorTargetStickyNavbar_l5nE" id="where-to-read-more">Where to read more<a href="http://blong.feasible.one/blog/the-whole-record-in-one-round-trip#where-to-read-more" class="hash-link" aria-label="Direct link to Where to read more" title="Direct link to Where to read more" translate="no">​</a></h2>
+<ul>
+<li class=""><a class="" href="http://blong.feasible.one/docs/concepts/multi-crud">What multi-crud is</a> — the pattern in one page</li>
+<li class=""><a class="" href="http://blong.feasible.one/docs/patterns/multi-crud">How to declare and use it</a> — the declaration, envelopes, validation
+and generated procedure reference</li>
+<li class=""><a class="" href="http://blong.feasible.one/docs/rationale/multi-crud">Why it is shaped this way</a> — the trade-offs and the follow-up map</li>
+</ul>]]></content>
+        <author>
+            <name>Kalin Krustev</name>
+            <uri>https://github.com/kalinkrustev</uri>
+        </author>
+        <category label="Blong" term="Blong"/>
+        <category label="Data" term="Data"/>
+        <category label="Design" term="Design"/>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[The binlog remembers]]></title>
+        <id>http://blong.feasible.one/blog/the-binlog-remembers</id>
+        <link href="http://blong.feasible.one/blog/the-binlog-remembers"/>
+        <updated>2026-12-10T00:00:00.000Z</updated>
+        <summary type="html"><![CDATA[An import path can undo a week of careful data entry in one second. It usually looks harmless: a row]]></summary>
+        <content type="html"><![CDATA[<p>An import path can undo a week of careful data entry in one second. It usually looks harmless: a row
+is built from a spreadsheet, the upsert writes what the payload names, and a column nobody sent
+becomes <code>NULL</code> — quietly, on every row the import touches. The records are still there. The files
+they pointed at are still there. Only the pointers are gone.</p>
+<p>This is the story of putting those pointers back from the one place a relational database always
+writes them down: the replication log. The tools are a Kubernetes dev cluster, <code>kubectl</code>, <code>podman</code>
+and a binlog decoder — nothing the application has to do, and no downtime.</p>
+<h2 class="anchor anchorTargetStickyNavbar_l5nE" id="separate-the-pointer-from-the-payload">Separate the pointer from the payload<a href="http://blong.feasible.one/blog/the-binlog-remembers#separate-the-pointer-from-the-payload" class="hash-link" aria-label="Direct link to Separate the pointer from the payload" title="Direct link to Separate the pointer from the payload" translate="no">​</a></h2>
+<p>The first twenty minutes are not about recovery at all, they are about deciding what was actually
+lost.</p>
+<!-- -->
+<p>Two facts change the whole approach. First, if the column is a reference to content held elsewhere —
+an object store, a bucket, an encrypted blob directory — the content itself was never touched. This
+is a repair of a column, not a restore of a system. Second, the newest backup may predate the data
+you need: list the backups and check their dates before choosing a strategy. A backup that is recent
+enough is always the cheaper answer; anything older than the last write needs a finer record.</p>
+<h2 class="anchor anchorTargetStickyNavbar_l5nE" id="what-the-server-keeps">What the server keeps<a href="http://blong.feasible.one/blog/the-binlog-remembers#what-the-server-keeps" class="hash-link" aria-label="Direct link to What the server keeps" title="Direct link to What the server keeps" translate="no">​</a></h2>
+<p>Whether a row's old value survives is decided by three settings, and they are worth knowing before
+an incident rather than during one:</p>
+<table><thead><tr><th>Setting</th><th>What it decides</th><th>The value that makes recovery possible</th></tr></thead><tbody><tr><td><code>log_bin</code></td><td>whether changes are recorded at all</td><td><code>ON</code></td></tr><tr><td><code>binlog_format</code></td><td>how they are recorded</td><td><code>ROW</code></td></tr><tr><td><code>binlog_row_image</code></td><td>how much of each row is recorded</td><td><code>FULL</code></td></tr></tbody></table>
+<p>Asking is one SQL round trip each:</p>
+<div class="language-sql codeBlockContainer_St0r theme-code-block" style="--prism-color:#000000;--prism-background-color:#ffffff"><div class="codeBlockContent_kRlz"><pre tabindex="0" class="prism-code language-sql codeBlock_quga thin-scrollbar" style="color:#000000;background-color:#ffffff"><code class="codeBlockLines_k23V"><div class="token-line" style="color:#000000"><span class="token keyword" style="color:rgb(0, 0, 255)">SHOW</span><span class="token plain"> VARIABLES </span><span class="token operator" style="color:rgb(0, 0, 0)">LIKE</span><span class="token plain"> </span><span class="token string" style="color:rgb(163, 21, 21)">'log_bin'</span><span class="token punctuation" style="color:rgb(4, 81, 165)">;</span><span class="token plain"></span><br></div><div class="token-line" style="color:#000000"><span class="token plain"></span><span class="token keyword" style="color:rgb(0, 0, 255)">SHOW</span><span class="token plain"> VARIABLES </span><span class="token operator" style="color:rgb(0, 0, 0)">LIKE</span><span class="token plain"> </span><span class="token string" style="color:rgb(163, 21, 21)">'binlog_format'</span><span class="token punctuation" style="color:rgb(4, 81, 165)">;</span><span class="token plain"></span><br></div><div class="token-line" style="color:#000000"><span class="token plain"></span><span class="token keyword" style="color:rgb(0, 0, 255)">SHOW</span><span class="token plain"> VARIABLES </span><span class="token operator" style="color:rgb(0, 0, 0)">LIKE</span><span class="token plain"> </span><span class="token string" style="color:rgb(163, 21, 21)">'binlog_row_image'</span><span class="token punctuation" style="color:rgb(4, 81, 165)">;</span><span class="token plain"></span><br></div><div class="token-line" style="color:#000000"><span class="token plain"></span><span class="token keyword" style="color:rgb(0, 0, 255)">SHOW</span><span class="token plain"> VARIABLES </span><span class="token operator" style="color:rgb(0, 0, 0)">LIKE</span><span class="token plain"> </span><span class="token string" style="color:rgb(163, 21, 21)">'binlog_expire_logs_seconds'</span><span class="token punctuation" style="color:rgb(4, 81, 165)">;</span><span class="token plain"></span><br></div><div class="token-line" style="color:#000000"><span class="token plain"></span><span class="token keyword" style="color:rgb(0, 0, 255)">SHOW</span><span class="token plain"> </span><span class="token keyword" style="color:rgb(0, 0, 255)">BINARY</span><span class="token plain"> LOGS</span><span class="token punctuation" style="color:rgb(4, 81, 165)">;</span><br></div></code></pre></div></div>
+<p><code>ROW</code> plus <code>FULL</code> is the combination that matters: every <code>UPDATE</code> carries the entire row as it was
+before and as it is after, column by column. That is a before-image of the value you just lost. The
+retention setting is the clock on the whole exercise — in a cluster left at defaults it can be a
+month, and when it runs out the files are rotated away and the evidence with them. Check it first,
+copy what you need, and only then start writing scripts.</p>
+<h2 class="anchor anchorTargetStickyNavbar_l5nE" id="find-the-file-before-you-decode-it">Find the file before you decode it<a href="http://blong.feasible.one/blog/the-binlog-remembers#find-the-file-before-you-decode-it" class="hash-link" aria-label="Direct link to Find the file before you decode it" title="Direct link to Find the file before you decode it" translate="no">​</a></h2>
+<p>A rotated binlog is hundreds of megabytes, and decoding is the expensive half of the work. Do not
+decode everything and search the output; search the raw files first. Each row event is preceded by a
+<code>Table_map</code> line naming the table, so a byte-wise <code>grep</code> over the files is enough to locate the one
+that matters:</p>
+<div class="language-bash codeBlockContainer_St0r theme-code-block" style="--prism-color:#000000;--prism-background-color:#ffffff"><div class="codeBlockContent_kRlz"><pre tabindex="0" class="prism-code language-bash codeBlock_quga thin-scrollbar" style="color:#000000;background-color:#ffffff"><code class="codeBlockLines_k23V"><div class="token-line" style="color:#000000"><span class="token plain">for f in /tmp/binlog.0*; do</span><br></div><div class="token-line" style="color:#000000"><span class="token plain">    echo "$f $(grep -a -c 'the_table' "$f")"</span><br></div><div class="token-line" style="color:#000000"><span class="token plain">done</span><br></div></code></pre></div></div>
+<p>Then decode only the match. Two things to keep in mind while looking:</p>
+<ul>
+<li class=""><strong>The database name is part of the search.</strong> A shared cluster usually holds a database per
+environment or per developer, and the deployment writes to <code>app</code> while a local run writes to
+<code>app-dev</code>. A decoder filtered on one silently finds nothing in the other, and "no events" looks
+exactly like "the event never happened".</li>
+<li class=""><strong>Rotation is time, not size.</strong> The file that holds your event is the one whose name sits between
+the incident and the previous file's last timestamp, and the timestamps are in the file. Copy the
+last few rather than guessing.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_l5nE" id="copy-it-out-then-use-a-decoder-you-actually-have">Copy it out, then use a decoder you actually have<a href="http://blong.feasible.one/blog/the-binlog-remembers#copy-it-out-then-use-a-decoder-you-actually-have" class="hash-link" aria-label="Direct link to Copy it out, then use a decoder you actually have" title="Direct link to Copy it out, then use a decoder you actually have" translate="no">​</a></h2>
+<p>The MySQL server image does not necessarily ship <code>mysqlbinlog</code> — some minimal images carry only the
+server and the shell client, and the pod is not a good place to install anything anyway. Copying the
+file out is seconds:</p>
+<div class="language-bash codeBlockContainer_St0r theme-code-block" style="--prism-color:#000000;--prism-background-color:#ffffff"><div class="codeBlockContent_kRlz"><pre tabindex="0" class="prism-code language-bash codeBlock_quga thin-scrollbar" style="color:#000000;background-color:#ffffff"><code class="codeBlockLines_k23V"><div class="token-line" style="color:#000000"><span class="token plain">kubectl -n app exec mysql-0 -c mysql -- cat /var/lib/mysql/binlog.000014 &gt; /tmp/binlog.000014</span><br></div></code></pre></div></div>
+<p>The server is still writing, so the copy's size will drift from what <code>ls</code> reports in the pod, and
+the file may not end on an event boundary. That is fine as long as the events you need are earlier;
+the decoder reports the partial tail and carries on.</p>
+<p>For decoding, run a container that has a binlog reader instead of installing one on the host. The
+MariaDB image's <code>mariadb-binlog</code> reads a MySQL 8 binlog:</p>
+<div class="language-bash codeBlockContainer_St0r theme-code-block" style="--prism-color:#000000;--prism-background-color:#ffffff"><div class="codeBlockContent_kRlz"><pre tabindex="0" class="prism-code language-bash codeBlock_quga thin-scrollbar" style="color:#000000;background-color:#ffffff"><code class="codeBlockLines_k23V"><div class="token-line" style="color:#000000"><span class="token plain">podman pull docker.io/library/mariadb:11</span><br></div><div class="token-line" style="color:#000000"><span class="token plain">podman run --rm -v /tmp:/b docker.io/library/mariadb:11 \</span><br></div><div class="token-line" style="color:#000000"><span class="token plain">    mariadb-binlog --base64-output=DECODE-ROWS -v /b/binlog.000014</span><br></div></code></pre></div></div>
+<p><code>--base64-output=DECODE-ROWS -v</code> is the flag pair that matters: without them the row events are an
+opaque base64 payload, and with them they are readable blocks of column values.</p>
+<h2 class="anchor anchorTargetStickyNavbar_l5nE" id="parse-rows-not-lines">Parse rows, not lines<a href="http://blong.feasible.one/blog/the-binlog-remembers#parse-rows-not-lines" class="hash-link" aria-label="Direct link to Parse rows, not lines" title="Direct link to Parse rows, not lines" translate="no">​</a></h2>
+<p>The decoded output has a shape, and once you recognise it the recovery is mechanical:</p>
+<div class="language-text codeBlockContainer_St0r theme-code-block" style="--prism-color:#000000;--prism-background-color:#ffffff"><div class="codeBlockContent_kRlz"><pre tabindex="0" class="prism-code language-text codeBlock_quga thin-scrollbar" style="color:#000000;background-color:#ffffff"><code class="codeBlockLines_k23V"><div class="token-line" style="color:#000000"><span class="token plain">### UPDATE `app`.`record`</span><br></div><div class="token-line" style="color:#000000"><span class="token plain">### WHERE</span><br></div><div class="token-line" style="color:#000000"><span class="token plain">###   @1='...'      /* the row before */</span><br></div><div class="token-line" style="color:#000000"><span class="token plain">###   @7='...'</span><br></div><div class="token-line" style="color:#000000"><span class="token plain">### SET</span><br></div><div class="token-line" style="color:#000000"><span class="token plain">###   @1='...'      /* the row after */</span><br></div><div class="token-line" style="color:#000000"><span class="token plain">###   @7=NULL</span><br></div></code></pre></div></div>
+<ul>
+<li class=""><code>@N</code> is positional, and the order is whatever <code>SHOW COLUMNS</code> returns for the table. Write that
+list down once and index into it rather than trusting a guess.</li>
+<li class="">For an <code>UPDATE</code>, the before image sits under <code>WHERE</code> and the after image under <code>SET</code>. An <code>INSERT</code>
+has only a <code>SET</code> block; a <code>DELETE</code> has only a <code>WHERE</code> block.</li>
+<li class="">A <code>binary(16)</code> primary key is printed as a quoted literal: control bytes are escaped, high bytes
+are raw. A line-oriented UTF-8 parser trips on the first of those, so read the stream as bytes,
+unescape the literal, and turn the key into hex.</li>
+</ul>
+<p>A small state machine is enough: track the current event type and whether you are in the <code>WHERE</code> or
+<code>SET</code> section, then emit one tab-separated record per row — timestamp, key, old value, new value.
+Filter to the table you care about at this point; the rest is noise.</p>
+<h2 class="anchor anchorTargetStickyNavbar_l5nE" id="build-a-timeline-not-a-guess">Build a timeline, not a guess<a href="http://blong.feasible.one/blog/the-binlog-remembers#build-a-timeline-not-a-guess" class="hash-link" aria-label="Direct link to Build a timeline, not a guess" title="Direct link to Build a timeline, not a guess" translate="no">​</a></h2>
+<p>Decode every retained file in order and concatenate. Then ask one question per row: what was the
+last non-<code>NULL</code> value anyone wrote here? That is the value to restore. The wipe event itself is a
+shortcut — its before image is a complete list of what was lost, provided you found the right file.</p>
+<p>The timeline also names the category that would otherwise be misreported as loss: values that were
+written once and never bound to a row. Nothing ever set them, so no before image holds them and no
+backup can map them. Saying "these three artifacts were never attached" is part of the report, and
+it is a different sentence from "these three were lost".</p>
+<h2 class="anchor anchorTargetStickyNavbar_l5nE" id="write-it-back-surgically">Write it back surgically<a href="http://blong.feasible.one/blog/the-binlog-remembers#write-it-back-surgically" class="hash-link" aria-label="Direct link to Write it back surgically" title="Direct link to Write it back surgically" translate="no">​</a></h2>
+<p>Before the first <code>UPDATE</code>, take a backup — even a throwaway one — so the repair has a rollback.</p>
+<div class="language-bash codeBlockContainer_St0r theme-code-block" style="--prism-color:#000000;--prism-background-color:#ffffff"><div class="codeBlockContent_kRlz"><pre tabindex="0" class="prism-code language-bash codeBlock_quga thin-scrollbar" style="color:#000000;background-color:#ffffff"><code class="codeBlockLines_k23V"><div class="token-line" style="color:#000000"><span class="token plain">blong-dev db backup --database app</span><br></div></code></pre></div></div>
+<p>Then write one statement per row, guarded so it is idempotent and cannot clobber newer work:</p>
+<div class="language-sql codeBlockContainer_St0r theme-code-block" style="--prism-color:#000000;--prism-background-color:#ffffff"><div class="codeBlockContent_kRlz"><pre tabindex="0" class="prism-code language-sql codeBlock_quga thin-scrollbar" style="color:#000000;background-color:#ffffff"><code class="codeBlockLines_k23V"><div class="token-line" style="color:#000000"><span class="token keyword" style="color:rgb(0, 0, 255)">UPDATE</span><span class="token plain"> record</span><br></div><div class="token-line" style="color:#000000"><span class="token plain"></span><span class="token keyword" style="color:rgb(0, 0, 255)">SET</span><span class="token plain"> referenceColumn </span><span class="token operator" style="color:rgb(0, 0, 0)">=</span><span class="token plain"> </span><span class="token string" style="color:rgb(163, 21, 21)">'store://namespace/key'</span><span class="token plain"></span><br></div><div class="token-line" style="color:#000000"><span class="token plain"></span><span class="token keyword" style="color:rgb(0, 0, 255)">WHERE</span><span class="token plain"> recordId </span><span class="token operator" style="color:rgb(0, 0, 0)">=</span><span class="token plain"> x</span><span class="token string" style="color:rgb(163, 21, 21)">'0123456789abcdef0123456789abcdef'</span><span class="token plain"></span><br></div><div class="token-line" style="color:#000000"><span class="token plain">  </span><span class="token operator" style="color:rgb(0, 0, 0)">AND</span><span class="token plain"> referenceColumn </span><span class="token operator" style="color:rgb(0, 0, 0)">IS</span><span class="token plain"> </span><span class="token boolean">NULL</span><span class="token punctuation" style="color:rgb(4, 81, 165)">;</span><br></div></code></pre></div></div>
+<p>The <code>IS NULL</code> predicate is the important half: a second run changes nothing, and a value someone set
+by hand after the incident wins.</p>
+<p>Verification is two steps. Join against the parent table and read the rows back — a count of
+affected rows is not a verification. Then, if the column points at encrypted content, prove the
+pointer works end to end: decrypt one record with the key the deployment actually uses and compare
+its size and file signature with the metadata that describes it. A URL that is syntactically right
+and cryptographically wrong looks exactly like success in <code>SELECT</code>.</p>
+<h2 class="anchor anchorTargetStickyNavbar_l5nE" id="what-made-it-possible-and-what-to-change">What made it possible, and what to change<a href="http://blong.feasible.one/blog/the-binlog-remembers#what-made-it-possible-and-what-to-change" class="hash-link" aria-label="Direct link to What made it possible, and what to change" title="Direct link to What made it possible, and what to change" translate="no">​</a></h2>
+<ul>
+<li class=""><strong>An upsert that writes every column is destructive by default.</strong> A validated payload that fills
+absent fields with <code>undefined</code> turns "I did not send this field" into "set it to <code>NULL</code>". A merge
+should own its columns, or read the row it does not own and merge into that.</li>
+<li class=""><strong><code>ROW</code> with <code>FULL</code> row images is cheap insurance.</strong> It costs a little log volume and repays it
+the first time a column disappears.</li>
+<li class=""><strong>Retention is the real backup window for a column-level mistake.</strong> A month of binlog files is a
+month of undo; know the number before you need it, and copy the files out as soon as you do.</li>
+</ul>
+<p>Nothing in this needed the application stopped, and nothing needed the original bug fixed first. The
+database had already written down every old value, one row event at a time. The work was reading it.</p>]]></content>
+        <author>
+            <name>Kalin Krustev</name>
+            <uri>https://github.com/kalinkrustev</uri>
+        </author>
+        <category label="Data" term="Data"/>
+        <category label="Tooling" term="Tooling"/>
+    </entry>
     <entry>
         <title type="html"><![CDATA[Factory included: a full stack is a full loop]]></title>
         <id>http://blong.feasible.one/blog/the-factory-is-included</id>
@@ -1504,192 +1727,5 @@ runners is in <a class="" href="http://blong.feasible.one/docs/concepts/code-cov
         </author>
         <category label="Blong" term="Blong"/>
         <category label="CI" term="CI"/>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[The log line that knows its own structure]]></title>
-        <id>http://blong.feasible.one/blog/the-log-line-that-knows-its-own-structure</id>
-        <link href="http://blong.feasible.one/blog/the-log-line-that-knows-its-own-structure"/>
-        <updated>2026-09-14T00:00:00.000Z</updated>
-        <summary type="html"><![CDATA[A log line is a sentence with a timestamp stapled to it, and everything that has gone wrong with]]></summary>
-        <content type="html"><![CDATA[<p>A log line is a sentence with a timestamp stapled to it, and everything that has gone wrong with
-production observability follows from that. Two runs of the same code produce two different strings,
-because one of them transferred 1001 and the other 9876 — so nothing can be counted, nothing can be
-compared, and the only thing that scales is a search that scales with your bill. Then the incident
-arrives and the line you need is the one that was never written, because writing it would have meant
-logging a customer's balance.</p>
-<p>Semantic logging is an attempt to fix both ends at once: mask the values, hash what is left into a
-<strong>template</strong> that is the same on every occurrence, mint an identity for the record locally, and ship
-the structure rather than the text.</p>
-<h2 class="anchor anchorTargetStickyNavbar_l5nE" id="the-line-and-the-id-behind-it">The line, and the id behind it<a href="http://blong.feasible.one/blog/the-log-line-that-knows-its-own-structure#the-line-and-the-id-behind-it" class="hash-link" aria-label="Direct link to The line, and the id behind it" title="Direct link to The line, and the id behind it" translate="no">​</a></h2>
-<div class="language-text codeBlockContainer_St0r theme-code-block" style="--prism-color:#000000;--prism-background-color:#ffffff"><div class="codeBlockContent_kRlz"><pre tabindex="0" class="prism-code language-text codeBlock_quga thin-scrollbar" style="color:#000000;background-color:#ffffff"><code class="codeBlockLines_k23V"><div class="token-line" style="color:#000000"><span class="token plain">2026-09-27T20:57:11.121Z info  transfer 1001 failed [semlog://t/2de91fb46004]</span><br></div><div class="token-line" style="color:#000000"><span class="token plain">2026-09-27T20:57:11.123Z error flow=01J8ZQ3M4N5P6Q7R8S9T0V1W2Y/-#-1 leg=payer.hub/transfer.create#1 \</span><br></div><div class="token-line" style="color:#000000"><span class="token plain">    transfer failed [semlog://r/01M3JAGM6KZMSJD6GEF50THXN2 semlog://t/07b0c4e42e9a \</span><br></div><div class="token-line" style="color:#000000"><span class="token plain">    semlog://x/01J8ZQ3M4N5P6Q7R8S9T0V1W2X p=01M3JAGM6KZMSJD6GEF50THXN1]</span><br></div></code></pre></div></div>
-<p>Four things are visible in that second line, and each one is a decision. <code>t/07b0c4e42e9a</code> is the
-template — the masked shape of the message, twelve hex characters of a hash. <code>r/01M3JAG…</code> is the
-record's own identity, a ULID minted in this process, which is what turns the line into a handle:
-the record id from that line, passed to <code>blong-dev log</code>, prints the whole record — its refs, its
-payload refs and its fingerprint. <code>x/01J8ZQ…</code> is the flow execution, carried across processes in
-<code>x-semantic-trace</code>. And <code>p=01M3JAG…N1</code> is the record <strong>that caused this one</strong> — the lineage edge,
-not an inference from timestamps.</p>
-<p>The identity is minted locally, from a monotonic ULID factory, one per record. That matters more
-than it sounds: an id that comes from a central service is an id you do not have when the service is
-down, and an id derived from the message is an id two occurrences share. The honest qualifications
-are worth stating too: the line prints <code>r/&lt;id&gt;</code> when it is folded — an error, a record that withheld
-a payload, one carrying a payload ref — and not on every verbose line, and a record is resolvable by
-its own id when it earned a cache entry rather than being counted into its shape. The template ref
-is the one that is always there.</p>
-<h2 class="anchor anchorTargetStickyNavbar_l5nE" id="masking-hashing-and-the-exact-size-of-the-claim">Masking, hashing, and the exact size of the claim<a href="http://blong.feasible.one/blog/the-log-line-that-knows-its-own-structure#masking-hashing-and-the-exact-size-of-the-claim" class="hash-link" aria-label="Direct link to Masking, hashing, and the exact size of the claim" title="Direct link to Masking, hashing, and the exact size of the claim" translate="no">​</a></h2>
-<!-- -->
-<p>Run the two obvious messages through it and the claim is demonstrable rather than asserted:</p>
-<div class="language-text codeBlockContainer_St0r theme-code-block" style="--prism-color:#000000;--prism-background-color:#ffffff"><div class="codeBlockContent_kRlz"><pre tabindex="0" class="prism-code language-text codeBlock_quga thin-scrollbar" style="color:#000000;background-color:#ffffff"><code class="codeBlockLines_k23V"><div class="token-line" style="color:#000000"><span class="token plain">"transfer 1001 failed"  =&gt; "transfer &lt;NUM&gt; failed"</span><br></div><div class="token-line" style="color:#000000"><span class="token plain">    template: [LEVEL: INFO] [SERVICE: db-driver] [MSG: transfer &lt;NUM&gt; failed]</span><br></div><div class="token-line" style="color:#000000"><span class="token plain">    fingerprint: e4cb7c116818a6239aafc0f859556c15</span><br></div><div class="token-line" style="color:#000000"><span class="token plain" style="display:inline-block"></span><br></div><div class="token-line" style="color:#000000"><span class="token plain">"transfer 9876 failed"  =&gt; "transfer &lt;NUM&gt; failed"</span><br></div><div class="token-line" style="color:#000000"><span class="token plain">    template: [LEVEL: INFO] [SERVICE: db-driver] [MSG: transfer &lt;NUM&gt; failed]</span><br></div><div class="token-line" style="color:#000000"><span class="token plain">    fingerprint: e4cb7c116818a6239aafc0f859556c15</span><br></div></code></pre></div></div>
-<p>Same fingerprint, because the number never reached the hash. And here is the part a pitch usually
-leaves out: the masking is a set of ordered patterns, not a parser, so its edges are visible and
-worth knowing.</p>
-<table><thead><tr><th>Input</th><th>Masked as</th><th>Comment</th></tr></thead><tbody><tr><td><code>insufficient balance 42.50</code></td><td><code>insufficient balance &lt;NUM&gt;.&lt;NUM&gt;</code></td><td>decimals are two numbers</td></tr><tr><td><code>order v2 failed</code></td><td><code>order v2 failed</code></td><td>a version token survives</td></tr><tr><td><code>traceid 9f8e7d6c5b4a3210 …</code></td><td><code>traceid &lt;NUM&gt;f8e7d6c5b4a3210 …</code></td><td>16-hex is not a recognised id</td></tr><tr><td><code>GET /users/42 200 in 15ms</code></td><td><code>GET &lt;HOME&gt; &lt;NUM&gt; in &lt;NUM&gt;ms</code></td><td>a route masked as a home path</td></tr></tbody></table>
-<p>So the registry is exact about the shapes it recognises and approximate about the rest. That is a
-reasonable place to be — the alternative is a template language nobody maintains — provided it is
-written down, and provided the artefacts are reviewed rather than trusted. Which is the next
-decision: the <strong>registry</strong> is what persists, and the records are evidence.</p>
-<h2 class="anchor anchorTargetStickyNavbar_l5nE" id="the-registry-is-durable-the-records-are-evidence">The registry is durable; the records are evidence<a href="http://blong.feasible.one/blog/the-log-line-that-knows-its-own-structure#the-registry-is-durable-the-records-are-evidence" class="hash-link" aria-label="Direct link to The registry is durable; the records are evidence" title="Direct link to The registry is durable; the records are evidence" translate="no">​</a></h2>
-<p>One entry per <strong>shape</strong>, with a count, is what the store keeps:</p>
-<div class="language-text codeBlockContainer_St0r theme-code-block" style="--prism-color:#000000;--prism-background-color:#ffffff"><div class="codeBlockContent_kRlz"><pre tabindex="0" class="prism-code language-text codeBlock_quga thin-scrollbar" style="color:#000000;background-color:#ffffff"><code class="codeBlockLines_k23V"><div class="token-line" style="color:#000000"><span class="token plain">{"id":"afa5a9bfe3a5","k":"template","n":2}</span><br></div></code></pre></div></div>
-<p>An individual record gets its own entry only when folding it into its shape would hide something —
-it withheld a payload, or it carries an error. This is the difference between a store that grows
-with traffic and one that grows with the number of distinct code paths, and it is why the durable
-artifact is the template registry rather than the stream of records. The two halves do different
-jobs: the registry answers "what does this system do, and did that change?", and the retained
-records answer "what exactly happened in this one case?".</p>
-<h2 class="anchor anchorTargetStickyNavbar_l5nE" id="three-anomalies-because-three-things-are-wrong">Three anomalies, because three things are wrong<a href="http://blong.feasible.one/blog/the-log-line-that-knows-its-own-structure#three-anomalies-because-three-things-are-wrong" class="hash-link" aria-label="Direct link to Three anomalies, because three things are wrong" title="Direct link to Three anomalies, because three things are wrong" translate="no">​</a></h2>
-<p>A single "anomaly score" compresses decisions that need different responses, so the detectors are
-separate and named:</p>
-<table><thead><tr><th>Kind</th><th>Computed from</th><th>What it means</th></tr></thead><tbody><tr><td><code>novelty</code></td><td>a template ref the registry has never seen</td><td>a code path nobody has run before</td></tr><tr><td><code>rate-shift</code></td><td>a z-score against the mean and deviation of completed windows</td><td>the same thing, far more often</td></tr><tr><td><code>drift</code></td><td>movement of a <strong>flow</strong>'s signature vector, fed by the ingest</td><td>a flow is taking a different route</td></tr></tbody></table>
-<p>The drift detector's subject is the interesting one. It is fed the flow's signature vector rather
-than a template's, because a template's vector is constant by construction — it is a hash of a
-masked message, so a per-template distance would always be zero. Drift is therefore a statement
-about topology, and novelty and rate-shift are statements about the individual shape. All three are
-implemented and exercised, including end-to-end through the ingest.</p>
-<h2 class="anchor anchorTargetStickyNavbar_l5nE" id="recording-calls-three-switches-one-decision">Recording calls: three switches, one decision<a href="http://blong.feasible.one/blog/the-log-line-that-knows-its-own-structure#recording-calls-three-switches-one-decision" class="hash-link" aria-label="Direct link to Recording calls: three switches, one decision" title="Direct link to Recording calls: three switches, one decision" translate="no">​</a></h2>
-<p>Whole-flow call recording is off until something asks for it, and there are three places the
-question can be answered:</p>
-<ol>
-<li class=""><strong>A short-lived grant</strong> — the <code>x-blong-grant</code> header, minted by <code>blong grant calls --ttl=15m</code>.
-Verification is deliberately forgiving: absent, malformed, expired or signed by another key all
-return "no grant" rather than an error, because a debugging aid must never break a request.</li>
-<li class=""><strong>The configuration</strong> — <code>callTrace.enabled</code> (on unless explicitly false) and <code>callTrace.off</code>,
-whose patterns match the flow's name.</li>
-<li class=""><strong>The flow's own inherited decision</strong> — a capability carried in <code>x-semantic-trace</code>, so a decision
-made at the edge is honoured downstream without every process re-deciding.</li>
-</ol>
-<p>The precedence as implemented is worth quoting, because "three switches" usually means "three ways
-to get it wrong":</p>
-<div class="language-typescript codeBlockContainer_St0r theme-code-block" style="--prism-color:#000000;--prism-background-color:#ffffff"><div class="codeBlockContent_kRlz"><pre tabindex="0" class="prism-code language-typescript codeBlock_quga thin-scrollbar" style="color:#000000;background-color:#ffffff"><code class="codeBlockLines_k23V"><div class="token-line" style="color:#000000"><span class="token keyword" style="color:rgb(0, 0, 255)">const</span><span class="token plain"> grantedCallsToRecord </span><span class="token operator" style="color:rgb(0, 0, 0)">=</span><span class="token plain"> </span><span class="token keyword" style="color:rgb(0, 0, 255)">await</span><span class="token plain"> </span><span class="token function" style="color:rgb(0, 0, 255)">grantedCalls</span><span class="token punctuation" style="color:rgb(4, 81, 165)">(</span><span class="token plain">request</span><span class="token punctuation" style="color:rgb(4, 81, 165)">.</span><span class="token plain">headers</span><span class="token punctuation" style="color:rgb(4, 81, 165)">[</span><span class="token constant" style="color:rgb(129, 31, 63)">GRANT_HEADER</span><span class="token punctuation" style="color:rgb(4, 81, 165)">]</span><span class="token punctuation" style="color:rgb(4, 81, 165)">,</span><span class="token plain"> key</span><span class="token punctuation" style="color:rgb(4, 81, 165)">)</span><span class="token punctuation" style="color:rgb(4, 81, 165)">;</span><span class="token plain"></span><br></div><div class="token-line" style="color:#000000"><span class="token plain"></span><span class="token function" style="color:rgb(0, 0, 255)">enterCapability</span><span class="token punctuation" style="color:rgb(4, 81, 165)">(</span><span class="token plain"></span><br></div><div class="token-line" style="color:#000000"><span class="token plain">    </span><span class="token constant" style="color:rgb(129, 31, 63)">CALLS_CAPABILITY</span><span class="token punctuation" style="color:rgb(4, 81, 165)">,</span><span class="token plain"></span><br></div><div class="token-line" style="color:#000000"><span class="token plain">    grantedCallsToRecord </span><span class="token operator" style="color:rgb(0, 0, 0)">||</span><span class="token plain"> </span><span class="token function" style="color:rgb(0, 0, 255)">callsFor</span><span class="token punctuation" style="color:rgb(4, 81, 165)">(</span><span class="token punctuation" style="color:rgb(4, 81, 165)">{</span><span class="token plain">forward</span><span class="token operator" style="color:rgb(0, 0, 0)">:</span><span class="token plain"> request</span><span class="token punctuation" style="color:rgb(4, 81, 165)">.</span><span class="token plain">headers</span><span class="token punctuation" style="color:rgb(4, 81, 165)">}</span><span class="token punctuation" style="color:rgb(4, 81, 165)">,</span><span class="token plain"> kind</span><span class="token punctuation" style="color:rgb(4, 81, 165)">)</span><span class="token punctuation" style="color:rgb(4, 81, 165)">,</span><span class="token plain"></span><br></div><div class="token-line" style="color:#000000"><span class="token plain"></span><span class="token punctuation" style="color:rgb(4, 81, 165)">)</span><span class="token punctuation" style="color:rgb(4, 81, 165)">;</span><br></div></code></pre></div></div>
-<p>A grant wins. A <em>present but expired</em> grant does not switch recording off — it leaves the question
-to the configuration, which is what "forgiving verification" means in practice. The answer is then
-published as a capability, so downstream the flow reads the decision (<code>decided ?? local</code>) rather
-than making a second one: the call is recorded whole or not at all. Client-supplied capabilities are
-stripped before any of this.</p>
-<h2 class="anchor anchorTargetStickyNavbar_l5nE" id="the-service-is-optional">The service is optional<a href="http://blong.feasible.one/blog/the-log-line-that-knows-its-own-structure#the-service-is-optional" class="hash-link" aria-label="Direct link to The service is optional" title="Direct link to The service is optional" translate="no">​</a></h2>
-<p>With no cluster service anywhere, an emitter still writes readable lines and still keeps its local
-cache, and a ref still resolves against it — I resolved a template ref with no service running. What
-the service adds is the shared registry, the anomaly detectors, the flow ledger and the diagrams
-generated from it, search, and the digest. The property that makes this comfortable is that the
-emitter is not buffering for a service that might arrive: stdout and the local store are where a
-record lives first, and the service is a reader.</p>
-<!-- -->
-<p>The mechanism that replaced this — a declared vocabulary rather than an identity derived from text —
-is in <a class="" href="http://blong.feasible.one/docs/concepts/lukaot">the concept page</a>; the <a class="" href="http://blong.feasible.one/docs/patterns/lukaot">pattern guide</a> covers the
-declarations and the flow fixtures, and <a class="" href="http://blong.feasible.one/docs/rationale/lukaot">the rationale</a> is the long argument
-for names over hashes.</p>]]></content>
-        <author>
-            <name>Kalin Krustev</name>
-            <uri>https://github.com/kalinkrustev</uri>
-        </author>
-        <category label="Blong" term="Blong"/>
-        <category label="Observability" term="Observability"/>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[One component library, several visual identities]]></title>
-        <id>http://blong.feasible.one/blog/one-component-library-several-visual-identities</id>
-        <link href="http://blong.feasible.one/blog/one-component-library-several-visual-identities"/>
-        <updated>2026-09-12T00:00:00.000Z</updated>
-        <summary type="html"><![CDATA[The usual way to give a product a second look is to fork the components. It works, and it costs a]]></summary>
-        <content type="html"><![CDATA[<p>The usual way to give a product a second look is to fork the components. It works, and it costs a
-second copy of every bug fix: the design changes the theme, the theme needs a component to behave
-slightly differently, and from that point on there are two editors, two tables and two places to fix
-the keyboard handling.</p>
-<p>Blong keeps one component library and gives it more than one visual identity. A theme names the
-identity; the identity itself is a scoped stylesheet plus, where the look needs them, generated
-textures. The same coral editor renders on three different surfaces without a component knowing
-which one it is on.</p>
-<p><img decoding="async" loading="lazy" alt="The same editor page in the glass variant" src="http://blong.feasible.one/assets/images/theme-glass-99d8a8b718a27fd55023fc006ea18bda.png" width="1024" height="620" class="img_T0Il"></p>
-<p><img decoding="async" loading="lazy" alt="The same editor page in the wood variant" src="http://blong.feasible.one/assets/images/theme-wood-e05d822125dfad076995a7609f200f6f.png" width="1024" height="620" class="img_T0Il"></p>
-<h2 class="anchor anchorTargetStickyNavbar_l5nE" id="a-variant-is-chosen-not-compiled">A variant is chosen, not compiled<a href="http://blong.feasible.one/blog/one-component-library-several-visual-identities#a-variant-is-chosen-not-compiled" class="hash-link" aria-label="Direct link to A variant is chosen, not compiled" title="Direct link to A variant is chosen, not compiled" translate="no">​</a></h2>
-<p>The configuration is small and honest about what it does:</p>
-<div class="language-typescript codeBlockContainer_St0r theme-code-block" style="--prism-color:#000000;--prism-background-color:#ffffff"><div class="codeBlockContent_kRlz"><pre tabindex="0" class="prism-code language-typescript codeBlock_quga thin-scrollbar" style="color:#000000;background-color:#ffffff"><code class="codeBlockLines_k23V"><div class="token-line" style="color:#000000"><span class="token keyword" style="color:rgb(0, 0, 255)">export</span><span class="token plain"> </span><span class="token keyword" style="color:rgb(0, 0, 255)">type</span><span class="token plain"> </span><span class="token class-name" style="color:rgb(38, 127, 153)">ThemeVariant</span><span class="token plain"> </span><span class="token operator" style="color:rgb(0, 0, 0)">=</span><span class="token plain"> </span><span class="token string" style="color:rgb(163, 21, 21)">'standard'</span><span class="token plain"> </span><span class="token operator" style="color:rgb(0, 0, 0)">|</span><span class="token plain"> </span><span class="token string" style="color:rgb(163, 21, 21)">'glass'</span><span class="token plain"> </span><span class="token operator" style="color:rgb(0, 0, 0)">|</span><span class="token plain"> </span><span class="token string" style="color:rgb(163, 21, 21)">'wood'</span><span class="token punctuation" style="color:rgb(4, 81, 165)">;</span><span class="token plain"></span><br></div><div class="token-line" style="color:#000000"><span class="token plain" style="display:inline-block"></span><br></div><div class="token-line" style="color:#000000"><span class="token plain"></span><span class="token keyword" style="color:rgb(0, 0, 255)">export</span><span class="token plain"> </span><span class="token keyword" style="color:rgb(0, 0, 255)">interface</span><span class="token plain"> </span><span class="token class-name" style="color:rgb(38, 127, 153)">IThemeConfig</span><span class="token plain"> </span><span class="token punctuation" style="color:rgb(4, 81, 165)">{</span><span class="token plain"></span><br></div><div class="token-line" style="color:#000000"><span class="token plain">    type</span><span class="token operator" style="color:rgb(0, 0, 0)">?</span><span class="token operator" style="color:rgb(0, 0, 0)">:</span><span class="token plain"> </span><span class="token string" style="color:rgb(163, 21, 21)">'big'</span><span class="token plain"> </span><span class="token operator" style="color:rgb(0, 0, 0)">|</span><span class="token plain"> </span><span class="token string" style="color:rgb(163, 21, 21)">'compact'</span><span class="token punctuation" style="color:rgb(4, 81, 165)">;</span><span class="token plain"></span><br></div><div class="token-line" style="color:#000000"><span class="token plain">    palette</span><span class="token operator" style="color:rgb(0, 0, 0)">?</span><span class="token operator" style="color:rgb(0, 0, 0)">:</span><span class="token plain"> </span><span class="token string" style="color:rgb(163, 21, 21)">'light'</span><span class="token plain"> </span><span class="token operator" style="color:rgb(0, 0, 0)">|</span><span class="token plain"> </span><span class="token string" style="color:rgb(163, 21, 21)">'dark'</span><span class="token punctuation" style="color:rgb(4, 81, 165)">;</span><span class="token plain"></span><br></div><div class="token-line" style="color:#000000"><span class="token plain">    variant</span><span class="token operator" style="color:rgb(0, 0, 0)">?</span><span class="token operator" style="color:rgb(0, 0, 0)">:</span><span class="token plain"> ThemeVariant</span><span class="token punctuation" style="color:rgb(4, 81, 165)">;</span><span class="token plain"> </span><span class="token comment" style="color:rgb(0, 128, 0)">// selects the visual identity</span><span class="token plain"></span><br></div><div class="token-line" style="color:#000000"><span class="token plain">    name</span><span class="token operator" style="color:rgb(0, 0, 0)">?</span><span class="token operator" style="color:rgb(0, 0, 0)">:</span><span class="token plain"> </span><span class="token builtin" style="color:rgb(0, 112, 193)">string</span><span class="token punctuation" style="color:rgb(4, 81, 165)">;</span><span class="token plain"> </span><span class="token comment" style="color:rgb(0, 128, 0)">// a theme-option id from the registry</span><span class="token plain"></span><br></div><div class="token-line" style="color:#000000"><span class="token plain">    switcher</span><span class="token operator" style="color:rgb(0, 0, 0)">?</span><span class="token operator" style="color:rgb(0, 0, 0)">:</span><span class="token plain"> </span><span class="token builtin" style="color:rgb(0, 112, 193)">boolean</span><span class="token punctuation" style="color:rgb(4, 81, 165)">;</span><span class="token plain"></span><br></div><div class="token-line" style="color:#000000"><span class="token plain">    primary</span><span class="token operator" style="color:rgb(0, 0, 0)">?</span><span class="token operator" style="color:rgb(0, 0, 0)">:</span><span class="token plain"> </span><span class="token builtin" style="color:rgb(0, 112, 193)">string</span><span class="token punctuation" style="color:rgb(4, 81, 165)">;</span><span class="token plain"></span><br></div><div class="token-line" style="color:#000000"><span class="token plain">    fontSize</span><span class="token operator" style="color:rgb(0, 0, 0)">?</span><span class="token operator" style="color:rgb(0, 0, 0)">:</span><span class="token plain"> </span><span class="token builtin" style="color:rgb(0, 112, 193)">number</span><span class="token punctuation" style="color:rgb(4, 81, 165)">;</span><span class="token plain"></span><br></div><div class="token-line" style="color:#000000"><span class="token plain"></span><span class="token punctuation" style="color:rgb(4, 81, 165)">}</span><br></div></code></pre></div></div>
-<p><code>variant</code> selects the identity; <code>standard</code> is what you get when nobody says otherwise. Two markers
-appear when a variant is set — one on the document root, where the portal overlays are scoped, and
-one on the application wrapper beside the palette and density classes:</p>
-<div class="language-html codeBlockContainer_St0r theme-code-block" style="--prism-color:#000000;--prism-background-color:#ffffff"><div class="codeBlockContent_kRlz"><pre tabindex="0" class="prism-code language-html codeBlock_quga thin-scrollbar" style="color:#000000;background-color:#ffffff"><code class="codeBlockLines_k23V"><div class="token-line" style="color:#000000"><span class="token tag punctuation" style="color:rgb(4, 81, 165)">&lt;</span><span class="token tag" style="color:rgb(128, 0, 0)">html</span><span class="token tag" style="color:rgb(128, 0, 0)"> </span><span class="token tag attr-name" style="color:rgb(255, 0, 0)">class</span><span class="token tag attr-value punctuation attr-equals" style="color:rgb(4, 81, 165)">=</span><span class="token tag attr-value punctuation" style="color:rgb(4, 81, 165)">"</span><span class="token tag attr-value" style="color:rgb(128, 0, 0)">blong-theme-glass</span><span class="token tag attr-value punctuation" style="color:rgb(4, 81, 165)">"</span><span class="token tag punctuation" style="color:rgb(4, 81, 165)">&gt;</span><span class="token plain"></span><br></div><div class="token-line" style="color:#000000"><span class="token plain">    </span><span class="token tag punctuation" style="color:rgb(4, 81, 165)">&lt;</span><span class="token tag" style="color:rgb(128, 0, 0)">div</span><span class="token tag" style="color:rgb(128, 0, 0)"> </span><span class="token tag attr-name" style="color:rgb(255, 0, 0)">class</span><span class="token tag attr-value punctuation attr-equals" style="color:rgb(4, 81, 165)">=</span><span class="token tag attr-value punctuation" style="color:rgb(4, 81, 165)">"</span><span class="token tag attr-value" style="color:rgb(128, 0, 0)">blong-app blong-app-dark blong-app-compact blong-app-glass</span><span class="token tag attr-value punctuation" style="color:rgb(4, 81, 165)">"</span><span class="token tag punctuation" style="color:rgb(4, 81, 165)">&gt;</span><span class="token tag punctuation" style="color:rgb(4, 81, 165)">&lt;/</span><span class="token tag" style="color:rgb(128, 0, 0)">div</span><span class="token tag punctuation" style="color:rgb(4, 81, 165)">&gt;</span><span class="token plain"></span><br></div><div class="token-line" style="color:#000000"><span class="token plain"></span><span class="token tag punctuation" style="color:rgb(4, 81, 165)">&lt;/</span><span class="token tag" style="color:rgb(128, 0, 0)">html</span><span class="token tag punctuation" style="color:rgb(4, 81, 165)">&gt;</span><br></div></code></pre></div></div>
-<p>That difference is easy to test and easy to underrate: the reason a <code>standard</code> page and a <code>glass</code>
-page cannot drift behaviourally is that <strong>nothing outside the theme module reads those class
-names</strong>. The only module that imports variant CSS is <code>Theme.tsx</code>, and the switcher's choice is
-persisted in <code>localStorage</code> as a theme id rather than as a flag some component checks.</p>
-<p>What the config does <em>not</em> do is describe the identity. This is the place where the obvious mental
-model is wrong, and it is worth stating plainly: glass is 601 lines of scoped CSS plus a small
-reflection routine; wood is 1106 lines plus a generated asset layer. A theme is not a token set that
-fills in a shape — it is a stylesheet. The config names it, sets a primary colour and a font size,
-and gets out of the way.</p>
-<h2 class="anchor anchorTargetStickyNavbar_l5nE" id="two-identities-same-page">Two identities, same page<a href="http://blong.feasible.one/blog/one-component-library-several-visual-identities#two-identities-same-page" class="hash-link" aria-label="Direct link to Two identities, same page" title="Direct link to Two identities, same page" translate="no">​</a></h2>
-<p>The pair above is one page — the coral editor, with its taxonomy card and its dropdowns — rendered
-twice from Storybook, not two pages built for the occasion. Glass gets its depth from reflections: a
-runtime pass computes a glare angle and the stylesheet consumes it through custom properties, which
-is why the provider, not a component, owns that code. Wood gets its depth from texture: a seamless
-grain image and a 9-slice bevel, both emitted by a generator script (<code>npm run theme:wood-assets</code>) so
-the images and the CSS custom properties that name them are produced together rather than by hand.</p>
-<p>The division of labour is the thing to copy if you write a third variant:</p>
-<table><thead><tr><th>Concern</th><th>Expressed as</th></tr></thead><tbody><tr><td>Surfaces</td><td>Scoped rules for cards, the toolbar, the inspector and table rows</td></tr><tr><td>Inputs and widgets</td><td>Dropdown, select, checkbox and button styling under the portal marker</td></tr><tr><td>Portal overlays</td><td><code>.p-dropdown-panel</code>; wood also <code>.p-overlaypanel</code> and <code>.p-confirm-popup</code></td></tr><tr><td>Textures</td><td>Generated images and custom properties — never inline in a component</td></tr><tr><td>Motion</td><td>The glass reflection pass, driven by <code>--glare-angle</code> and <code>--glare-shift</code></td></tr></tbody></table>
-<p>One asymmetry is a gap rather than a decision: glass styles the dropdown panel only, while wood also
-styles the action hint and the confirm popup. A variant is expected to cover the same list.</p>
-<h2 class="anchor anchorTargetStickyNavbar_l5nE" id="the-mode-switch-and-what-it-does-not-cover">The mode switch, and what it does not cover<a href="http://blong.feasible.one/blog/one-component-library-several-visual-identities#the-mode-switch-and-what-it-does-not-cover" class="hash-link" aria-label="Direct link to The mode switch, and what it does not cover" title="Direct link to The mode switch, and what it does not cover" translate="no">​</a></h2>
-<p>Light and dark are a separate axis from the variant, and they compose less freely than the pitch
-suggests. The toggle is offered only for a theme option that ships both palettes:</p>
-<div class="language-typescript codeBlockContainer_St0r theme-code-block" style="--prism-color:#000000;--prism-background-color:#ffffff"><div class="codeBlockContent_kRlz"><pre tabindex="0" class="prism-code language-typescript codeBlock_quga thin-scrollbar" style="color:#000000;background-color:#ffffff"><code class="codeBlockLines_k23V"><div class="token-line" style="color:#000000"><span class="token keyword" style="color:rgb(0, 0, 255)">const</span><span class="token plain"> paletteToggle </span><span class="token operator" style="color:rgb(0, 0, 0)">=</span><span class="token plain"> </span><span class="token function" style="color:rgb(0, 0, 255)">Boolean</span><span class="token punctuation" style="color:rgb(4, 81, 165)">(</span><span class="token plain">option</span><span class="token punctuation" style="color:rgb(4, 81, 165)">.</span><span class="token plain">light </span><span class="token operator" style="color:rgb(0, 0, 0)">&amp;&amp;</span><span class="token plain"> option</span><span class="token punctuation" style="color:rgb(4, 81, 165)">.</span><span class="token plain">dark</span><span class="token punctuation" style="color:rgb(4, 81, 165)">)</span><span class="token punctuation" style="color:rgb(4, 81, 165)">;</span><br></div></code></pre></div></div>
-<p>Glass and wood carry neither, so they are pinned to the base palette and show <strong>no</strong> sun/moon switch
-— and neither stylesheet has light/dark rules, so forcing <code>palette: 'light'</code> on a variant changes
-nothing visible. This is asserted rather than assumed: the theme tests include "keeps blong variants
-on the dark base with no palette toggle", and the switcher test asserts the toggle is absent for
-glass. A variant that wants both modes has to add the light palette to its registry entry and the
-rules that respond to it; nothing about the design prevents that, it simply has not been done.</p>
-<h2 class="anchor anchorTargetStickyNavbar_l5nE" id="the-boundary-and-the-one-place-it-is-crossed">The boundary, and the one place it is crossed<a href="http://blong.feasible.one/blog/one-component-library-several-visual-identities#the-boundary-and-the-one-place-it-is-crossed" class="hash-link" aria-label="Direct link to The boundary, and the one place it is crossed" title="Direct link to The boundary, and the one place it is crossed" translate="no">​</a></h2>
-<p>A theme may change appearance and must not change behaviour, and the mechanism that enforces it is
-scoping plus one rule: no component branches on a variant name. Search for <code>'glass'</code> or <code>'wood'</code>
-outside the theme module and the registry, and you find nothing.</p>
-<p>Almost. There is one counter-example, and it is better recorded than tidied: the action button grew
-a <code>failed</code> state with a two-second timer so that the wood variant could paint the button that
-errored rust-coloured. That is a behaviour change made for a skin — small, deliberate, and exactly
-the shape the boundary exists to prevent, because the component now knows something about a visual
-identity. The lesson is not that the boundary is wrong; it is that a rule stated in prose is not
-enforced by anything, which is why the interesting part of this change is the comment left beside
-it.</p>
-<h2 class="anchor anchorTargetStickyNavbar_l5nE" id="reviewing-a-variant-without-the-app">Reviewing a variant without the app<a href="http://blong.feasible.one/blog/one-component-library-several-visual-identities#reviewing-a-variant-without-the-app" class="hash-link" aria-label="Direct link to Reviewing a variant without the app" title="Direct link to Reviewing a variant without the app" translate="no">​</a></h2>
-<p>A variant is reviewed in Storybook, because a story can set the theme through a parameter:</p>
-<div class="language-typescript codeBlockContainer_St0r theme-code-block" style="--prism-color:#000000;--prism-background-color:#ffffff"><div class="codeBlockContent_kRlz"><pre tabindex="0" class="prism-code language-typescript codeBlock_quga thin-scrollbar" style="color:#000000;background-color:#ffffff"><code class="codeBlockLines_k23V"><div class="token-line" style="color:#000000"><span class="token plain">Glass</span><span class="token punctuation" style="color:rgb(4, 81, 165)">.</span><span class="token plain">parameters </span><span class="token operator" style="color:rgb(0, 0, 0)">=</span><span class="token plain"> </span><span class="token punctuation" style="color:rgb(4, 81, 165)">{</span><span class="token plain">theme</span><span class="token operator" style="color:rgb(0, 0, 0)">:</span><span class="token plain"> </span><span class="token punctuation" style="color:rgb(4, 81, 165)">{</span><span class="token plain">variant</span><span class="token operator" style="color:rgb(0, 0, 0)">:</span><span class="token plain"> </span><span class="token string" style="color:rgb(163, 21, 21)">'glass'</span><span class="token punctuation" style="color:rgb(4, 81, 165)">}</span><span class="token punctuation" style="color:rgb(4, 81, 165)">}</span><span class="token punctuation" style="color:rgb(4, 81, 165)">;</span><span class="token plain"></span><br></div><div class="token-line" style="color:#000000"><span class="token plain">Wood</span><span class="token punctuation" style="color:rgb(4, 81, 165)">.</span><span class="token plain">parameters </span><span class="token operator" style="color:rgb(0, 0, 0)">=</span><span class="token plain"> </span><span class="token punctuation" style="color:rgb(4, 81, 165)">{</span><span class="token plain">theme</span><span class="token operator" style="color:rgb(0, 0, 0)">:</span><span class="token plain"> </span><span class="token punctuation" style="color:rgb(4, 81, 165)">{</span><span class="token plain">variant</span><span class="token operator" style="color:rgb(0, 0, 0)">:</span><span class="token plain"> </span><span class="token string" style="color:rgb(163, 21, 21)">'wood'</span><span class="token punctuation" style="color:rgb(4, 81, 165)">}</span><span class="token punctuation" style="color:rgb(4, 81, 165)">}</span><span class="token punctuation" style="color:rgb(4, 81, 165)">;</span><br></div></code></pre></div></div>
-<p>The decorator spreads that over the default theme for the duration of the story and — importantly —
-resets the persisted choice, so a story always renders what it claims rather than what the last
-person clicked. The repository ships paired stories bound from the same page: <code>editor--glass</code> and
-<code>editor--wood</code>, plus a toolbar pair and a tilt pair, which makes "did this change disturb the other
-variant?" a two-click question.</p>
-<p>The tests are worth knowing about for the same reason. <code>themeRegistry.test.ts</code> asserts that every
-option id is unique and that each referenced PrimeReact folder has a loader — the failure mode being
-a theme option that silently loads nothing and looks like a half-applied stylesheet.
-<code>Theme.test.tsx</code> and <code>ThemeSwitcher.test.tsx</code> cover the selection rule, the palette toggle and the
-root markers. All thirty-six pass in under a second, which is the cheapest possible insurance for a
-feature whose bugs are all visual.</p>
-<p>See <a class="" href="http://blong.feasible.one/docs/patterns/theme">the theme pattern</a> for the configuration, the overlay coverage and the
-checklist for adding a variant.</p>]]></content>
-        <author>
-            <name>Kalin Krustev</name>
-            <uri>https://github.com/kalinkrustev</uri>
-        </author>
-        <category label="Blong" term="Blong"/>
-        <category label="UI" term="UI"/>
     </entry>
 </feed>

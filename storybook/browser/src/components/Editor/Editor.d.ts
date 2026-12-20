@@ -1,4 +1,4 @@
-import { ICardConfig, IEnrichedSchema } from '@feasibleone/blong';
+import { ICardConfig, IEnrichedSchema, IModelDetail, IModelDetailResolved } from '@feasibleone/blong';
 import { IFeedbackModelContext } from '../../feedback/ids.js';
 import { LayoutConfig } from '../../hooks/useLayout.js';
 import { IToolbarButton } from '../../index.js';
@@ -10,6 +10,10 @@ export interface IEditorProps {
     /** Active layout key */
     layout?: string;
     layouts?: Record<string, LayoutConfig>;
+    /** Resolved related details that ride beside the main object in the multi-crud aggregate. */
+    details?: Array<IModelDetail & Partial<IModelDetailResolved>>;
+    /** The aggregate key naming the main object (e.g. `athlete`). */
+    modelObject?: string;
     /** Static initial value (skips loadAction when provided) */
     value?: Record<string, unknown>;
     /** Action name for loading the entity; result populates the form */
@@ -131,5 +135,5 @@ export type EditorMode = 'new' | 'view' | 'edit';
  *   ('view', 'viewDefault')     → 'View'  ('default' suffix filtered out)
  */
 export declare function resolveTabTitle(mode: EditorMode, resolvedLayout: string): string;
-export declare function Editor({ schema, cards, layout, layouts, value: staticValue, loadAction, loadParams, saveAction, createAction, onSave, dropdowns, toolbar, toolbarRight, mode: initialModeProp, editMode: initialEditMode, editable, designable, initialDesignMode, checkPermission, methods, onFieldChange, editors, className, title: titleProp, tabId, refreshNamespace, queryAction, feedbackContext, }: IEditorProps): import("react/jsx-runtime").JSX.Element;
+export declare function Editor({ schema, cards, layout, layouts, value: staticValue, loadAction, loadParams, saveAction, createAction, onSave, dropdowns, toolbar, toolbarRight, mode: initialModeProp, editMode: initialEditMode, editable, designable, initialDesignMode, checkPermission, methods, onFieldChange, editors, className, title: titleProp, tabId, refreshNamespace, queryAction, feedbackContext, details, modelObject, }: IEditorProps): import("react/jsx-runtime").JSX.Element;
 //# sourceMappingURL=Editor.d.ts.map

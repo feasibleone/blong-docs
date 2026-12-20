@@ -31,7 +31,18 @@ export interface IRedactPageTextOptions {
     within?: string;
     /** What a match becomes (default `###`). */
     placeholder?: string;
+    /**
+     * Form controls whose `value` is redacted as well.
+     *
+     * A field's text is its `value`, not a text node, so a search box holding a run's marker — the
+     * same marker the patterns already name — stayed in every capture while the rows it filtered
+     * were masked. The values are put back by the restore `redactPageText` answers with, because a
+     * field rewritten for a picture would otherwise be what a later save submits (`@@D-1088`).
+     */
+    values?: string;
 }
+/** Undo the part of a redaction a later step could depend on: form-control values. */
+export type IRedactRestore = () => Promise<void>;
 /** The default placeholder — enough to say "a value was here", no more. */
 export declare const REDACTED = "###";
 /**
@@ -50,5 +61,5 @@ export declare function redactText(text: string, patterns: readonly IRedactPatte
  * cannot cross into one: both halves are three lines, and neither should grow logic the
  * other does not have.
  */
-export declare function redactPageText(page: Page, patterns: readonly IRedactPattern[], { within, placeholder }?: IRedactPageTextOptions): Promise<void>;
+export declare function redactPageText(page: Page, patterns: readonly IRedactPattern[], { within, placeholder, values }?: IRedactPageTextOptions): Promise<IRedactRestore>;
 //# sourceMappingURL=redact.d.ts.map

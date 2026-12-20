@@ -1,4 +1,4 @@
-import { IHandlerProxy, ILogger, IMeta } from '@feasibleone/blong';
+import { IHandlerProxy, ILogger, IMeta, IAction } from '@feasibleone/blong';
 import { QueryClient } from '@tanstack/react-query';
 import { ReactNode } from '../../../../common/temp/node_modules/.pnpm/react@19.2.4/node_modules/react';
 import { TranslationDict } from '../state/appStore.js';
@@ -10,6 +10,14 @@ export interface IBlongPortalConfig {
     title?: string;
     /** Machine name of the portal; defaults to `blong-portal`. */
     name?: string;
+    /** Title shown in the menubar brand slot; falls back to `title`. */
+    menuTitle?: string;
+    /** PrimeReact theme option id (for example `lara-blue`). */
+    theme?: string;
+    /** The page the portal opens on start. */
+    home?: IAction;
+    /** Component handlers mounted once by the shell. */
+    mount?: string[];
     /** URL to fetch the OpenAPI schema document from (default: '/openapi.json') */
     schemaUrl?: string;
     /** Application base URL */

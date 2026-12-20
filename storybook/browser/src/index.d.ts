@@ -11,9 +11,11 @@ export { BlongProvider, makeHandlerProxy, useBlong } from './context/BlongContex
 export type { IBlongContextValue, IBlongPortalConfig, IBlongProviderProps, } from './context/BlongContext.js';
 export { ASSET_PATH, assetReference, assetSrc, type IAssetOptions, type IAssetReference, } from './blob/assetReference.js';
 export { useAppStore, type ITranslationBundle } from './state/appStore.js';
+export { browserConfigDocument, mergeBrowserConfig } from './browserConfig.js';
 export { useAction } from './hooks/useAction.js';
 export { useAsync } from './hooks/useAsync.js';
 export { useAuth } from './hooks/useAuth.js';
+export { useBrowserConfig } from './hooks/useBrowserConfig.js';
 export { useCommanderNav, type CommanderPane, type ICommanderKeyHandlers, } from './hooks/useCommanderNav.js';
 export { useDarkMode } from './hooks/useDarkMode.js';
 export { useFilter } from './hooks/useFilter.js';
@@ -68,6 +70,10 @@ export type { ITestRunCatalogEntry, ITestRunPageProps } from './components/TestR
 export { Text } from './components/Text/Text.js';
 export { Theme, useTheme, useThemePalette, type IThemeConfig, type IThemeContextValue, type PaletteType, type ThemeType, type ThemeVariant, } from './components/Theme/Theme.js';
 export { THEME_GROUPS, THEME_OPTIONS, type IPrimeThemeOption, type IThemeGroup, } from './components/Theme/themeRegistry.js';
+export { Markdown, type IMarkdownProps } from './components/Markdown/Markdown.js';
+export { markdownBlocksOf, markdownPending, type MarkdownBlock, } from './components/Markdown/markdownBlocks.js';
+export { highlightLines, languageLabel, type ICodeToken, } from './components/Markdown/markdownCode.js';
+export { proseBlocksOf, type InlineSpan, type ProseBlock, } from './components/Markdown/markdownProse.js';
 export { ThemeSwitcher, type IThemeSwitcherProps } from './components/ThemeSwitcher/ThemeSwitcher.js';
 export { ThumbIndex } from './components/ThumbIndex/ThumbIndex.js';
 export { bgLocale } from './primereact/locales.js';

@@ -1,1 +1,0 @@
-import{n as e}from"./rolldown-runtime-BCiCTKAo.js";import{M as t,N as n}from"./Text-DzxLPXNy.js";import{r,t as i}from"./permission-DF8Gbu6A.js";function a(e){let t=n(e=>e.auth.permissions);return r(t,e)}function o(){return(o=e((()=>{i(),t()})))()}export{a as n,o as t};

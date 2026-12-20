@@ -228,6 +228,9 @@ export declare function selectNavigatorNode(page: Page, label: string): Promise<
  * returned, a row the detail tab loaded, a breadcrumb a drill wrote. A spec that names
  * nothing pays nothing, which is why the empty list is not even walked.
  *
+ * The settle before the redaction is what makes "immediately before" true for a page that is still
+ * loading: a widget that arrives after the redaction is drawn unmasked (`@@F-909`).
+ *
  * Exported because it is the whole of this module's redaction behaviour: the file it writes
  * and the DOM it walks are elsewhere, so a unit test with a fake `expect` and a fake `page`
  * can pin that the two are called in that order, and that neither is called for nothing.

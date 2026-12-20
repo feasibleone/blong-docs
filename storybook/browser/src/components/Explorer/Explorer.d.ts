@@ -85,6 +85,22 @@ export interface IExplorerProps {
     className?: string;
 }
 type RowData = Record<string, unknown>;
+/**
+ * Resolve toolbar-button `params` templates against the current selection
+ * context.  Supports:
+ *   `\${id}`             → `row[keyField]`
+ *   `\${current}`        → entire current (single) row
+ *   `\${selected}`       → selected rows array
+ *   `\${current.field}`  → field of the current row
+ *   `\${field}`          → any top-level context key
+ *
+ * When the template string is the ONLY content (e.g. `"\${current}"`), the
+ * resolved value is returned directly; otherwise it is serialised inline.
+ *
+ * Objects are recursively processed — template strings in object values are
+ * resolved as if they were standalone.
+ */
+export declare function resolveTemplate(params: Record<string, unknown> | string | undefined, context: Record<string, unknown>): Record<string, unknown> | undefined;
 export declare function Explorer({ schema, columns: columnsProp, listAction, listParams, selectionMode, onSelectionChange, toolbar, toolbarRight, navigator, children, details, view, cardTemplate, resultSet, pageSize: defaultPageSize, keyField, size, fit, name, className, }: IExplorerProps): import("react/jsx-runtime").JSX.Element;
 export {};
 //# sourceMappingURL=Explorer.d.ts.map

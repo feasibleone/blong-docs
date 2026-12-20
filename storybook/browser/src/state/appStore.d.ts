@@ -1,5 +1,6 @@
 import { ReactNode } from '../../../../common/temp/node_modules/.pnpm/react@19.2.4/node_modules/react';
 import { IFeedbackItem } from '@feasibleone/blong';
+import { IBrowserConfig } from '../browserConfig.js';
 import { IFormatConfig } from '../lib/format.js';
 import { ActionRegistry, IBlongError } from '../types/action.js';
 import { IAuthState, IUserProfile, PermissionMap } from '../types/permission.js';
@@ -60,6 +61,8 @@ export interface IFeedbackDraft {
 export interface IAppState {
     auth: IAuthState;
     portal: IPortalState;
+    /** The merged browser configuration: build-time, served and database (`@@D-1217`). */
+    browserConfig: IBrowserConfig;
     toasts: IToast[];
     feedback: IFeedbackDraft;
     loader: {
@@ -132,6 +135,8 @@ export interface IAppActions {
     setTabTitle: (id: string, title: string) => void;
     updateTabComponent: (id: string, component: React.ComponentType<Record<string, unknown>>) => void;
     setPortalConfig: (config: IPortalConfig | null) => void;
+    /** Replace the merged browser configuration document. */
+    setBrowserConfig: (config: IBrowserConfig) => void;
     showToast: (toast: Omit<IToast, 'id'>) => void;
     clearToast: (id: string) => void;
     clearAllToasts: () => void;

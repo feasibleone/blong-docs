@@ -1,4 +1,4 @@
-import { Expect } from '@playwright/test';
+import { Expect, Page } from '@playwright/test';
 import { ITestFn } from './model.js';
 /** One page: its method, or the method plus the parts that differ for it. */
 export interface IOpenPage {
@@ -81,6 +81,34 @@ export interface IOpenPagesOptions {
      */
     groupSize?: number;
 }
+/**
+ * Fill the browse filter and wait for the table to show the filtered rows.
+ *
+ * Typing into the box is not filtering: the box is debounced (350 ms), and only
+ * then does the table apply the term — either by asking the server again or by
+ * filtering the rows it already has. Which of the two happens decides what has to be
+ * waited for, and a capture taken too early is the bug this exists to prevent: the
+ * picture showed the *unfiltered* rows with the term typed into the box (`F-603`).
+ *
+ * The page's own first read must have settled before this is called, or that read is
+ * the one this would mistake for the search's. After the fill the two are told apart
+ * by counting reads: the search's own read arrives behind the debounce, and the answer
+ * it gets is what the capture waits for. A page that filters the rows it holds issues
+ * nothing, and the debounce is all there is to wait out.
+ *
+ * Predicting the form from the page's method name does not work, and guessing it
+ * costs a full wait when wrong: a fixed 15 s response wait turned three of a realm's
+ * client-filtered captures into timeouts on CI, where the whole test is budgeted at
+ * 20 s.
+ */
+/**
+ * Type into a browse page's search box and wait for the read it causes, if it causes one.
+ *
+ * Exported because the model helper fills the same box: a fixed sleep after the fill is a guess at
+ * the widget's debounce and at the answer that follows it, and a capture taken on the guess is a
+ * picture of the unfiltered page (`@@F-908`).
+ */
+export declare function fillBrowseSearch(page: Page, searchText: string, findPath: string): Promise<void>;
 /**
  * Register one test per page. Each opens the page from the portal menu, waits for
  * its data and captures it, so a realm states its pages as a list.
