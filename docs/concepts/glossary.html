@@ -16,8 +16,8 @@
 
 <link rel="icon" sizes="32x32" href="img/manta32.png">
 <link rel="icon" sizes="64x64" href="img/manta64.png"><link rel="stylesheet" href="/assets/css/styles.4f7cf835.css">
-<script src="/assets/js/runtime~main.381057f2.js" defer="defer"></script>
-<script src="/assets/js/main.7c82b09e.js" defer="defer"></script>
+<script src="/assets/js/runtime~main.4673a9d3.js" defer="defer"></script>
+<script src="/assets/js/main.6e0b377b.js" defer="defer"></script>
 </head>
 <body>
 <svg style="display: none;"><defs>
@@ -29,11 +29,15 @@ one term, defines it in a sentence, and links to the page that explains it — t
 not the territory. The entries are kept in order and checked with <code>blong-dev glossary</code>.</p>
 <p><strong>adapter</strong> — A component that exposes an external system as a high-level handler API and hides the
 protocol it speaks. See <a class="" href="/docs/concepts/adapter">adapter</a> and the <a class="" href="/docs/patterns/adapter">adapter pattern</a>.</p>
+<p><strong>AGER</strong> — Blong&#x27;s internal name for CRUD: the four single-record standard predicates <code>add</code>, <code>get</code>,
+<code>edit</code> and <code>remove</code>. See <a class="" href="/docs/concepts/naming">naming</a>.</p>
 <p><strong>API definition</strong> — The TypeBox schema or OpenAPI spec a handler derives its contract from, and the
 source of truth for validation and docs. See <a class="" href="/docs/concepts/api">API</a> and <a class="" href="/docs/concepts/openapi">OpenAPI</a>.</p>
 <p><strong>asset server</strong> — The process that serves a suite&#x27;s browser bundle under /s/, with the security and
 cache headers a page needs; not a realm, and not the blob store, which serves the files people put
 in it. See <a class="" href="/docs/patterns/kustomize">kustomize</a> and <a class="" href="/docs/concepts/blob">blob</a>.</p>
+<p><strong>Bislama</strong> — The Vanuatu creole the framework borrows its vocabulary from, and the name for the
+internal API every component speaks. See <a class="" href="/docs/concepts/api">API</a>.</p>
 <p><strong>blob</strong> — Content the framework stores for a realm under a generated key, held as bytes plus the
 record that says what it is; see <a class="" href="/docs/concepts/blob">blob</a>.</p>
 <p><strong>blob reference</strong> — The string a record holds for a stored blob — <code>blob://&lt;namespace&gt;/&lt;key&gt;</code> —
@@ -54,6 +58,9 @@ on the lukaot diagram. See <a class="" href="/docs/concepts/checkpoint">checkpoi
 holder renews it and the release gives it back. See the <a class="" href="/docs/patterns/ticket">ticket pattern</a>.</p>
 <p><strong>codec</strong> — A handler group an adapter lists in its imports to serialize the messages of a protocol
 and match its responses. See <a class="" href="/docs/patterns/codec">codec</a>.</p>
+<p><strong>data integrity aggregate</strong> — The whole record a multi-crud operation reads and saves as one unit:
+the main object and the rows of its related tables as sibling keys. See
+<a class="" href="/docs/concepts/multi-crud">multi-crud</a> and <a class="" href="/docs/concepts/definitions">data integrity logic</a>.</p>
 <p><strong>deployment granularity</strong> — How many processes a suite becomes when it is deployed, chosen by a
 kustomize profile rather than by the code. See <a class="" href="/docs/concepts/kustomize">kustomize</a>, the
 <a class="" href="/docs/patterns/kustomize">pattern</a> and the <a class="" href="/docs/rationale/kustomize">rationale</a>.</p>
@@ -62,8 +69,13 @@ the run. See <a class="" href="/docs/concepts/expected-errors">expected errors</
 <p><strong>feedback</strong> — A person&#x27;s annotation of the running UI — the element they pointed at, what they said
 about it, and the picture of the region they kept. See <a class="" href="/docs/concepts/feedback">feedback</a> and the
 <a class="" href="/docs/patterns/feedback">pattern</a>.</p>
+<p><strong>FUMIGRADE</strong> — Blong&#x27;s internal name for the nine standard predicates — <code>find</code>, <code>update</code>, <code>merge</code>,
+<code>insert</code>, <code>get</code>, <code>remove</code>, <code>add</code>, <code>delete</code> and <code>edit</code> — and the verb for aligning an external
+vocabulary to them: to fumigrade an API. See <a class="" href="/docs/concepts/naming">naming</a>.</p>
 <p><strong>gateway</strong> — The public JSON-RPC and REST surface of a suite, which validates and documents the API
 and carries little business logic. See <a class="" href="/docs/concepts/gateway">gateway</a>.</p>
+<p><strong>gogo</strong> — A Bislama marker for an action that keeps going, and the runtime that loads, wires and
+keeps a suite running. See <a class="" href="/docs/rationale/wiring-pipeline">wiring pipeline</a>.</p>
 <p><strong>handler</strong> — A single function in a single file, named as a <code>subjectObjectPredicate</code> triple. See
 <a class="" href="/docs/concepts/naming">naming</a> and the <a class="" href="/docs/patterns/handler">handler pattern</a>.</p>
 <p><strong>handler group</strong> — The folder of handlers that forms one <code>realmname.foldername</code> namespace inside a
@@ -89,7 +101,7 @@ out hands the ticket back to the pool. See the <a class="" href="/docs/patterns/
 <p><strong>library realm</strong> — A realm every calling process carries its own copy of, such as <code>blong-core</code> and
 <code>blong-access</code>. See the <a class="" href="/docs/rationale/library-realms">rationale</a> and <a class="" href="/docs/concepts/realm">realm</a>.</p>
 <p><strong>lukaot</strong> — One declared vocabulary for what a process reports — a line, an error, a captured
-payload or a decision, each named once beside the code. See <a class="" href="/docs/concepts/lukaot">lukaot</a>.</p>
+payload or a decision — named for the Bislama look out. See <a class="" href="/docs/concepts/lukaot">lukaot</a>.</p>
 <p><strong>memory file</strong> — A markdown note an agent keeps for frictions, todos and decisions, written through
 <code>blong-dev memory</code>. See <a class="" href="/docs/concepts/memory">memory files</a>.</p>
 <p><strong>mirror</strong> — One external system a ticket is copied to, with the scope it lives in; the ticket keeps
@@ -97,6 +109,9 @@ the external id beside its own. See the <a class="" href="/docs/patterns/ticket"
 <p><strong>model system</strong> — The browser mechanism that generates Browse, New, Open and Report pages from an
 <code>IModelSpec</code>. See the <a class="" href="/docs/concepts/blong-model">model system</a> and
 <a class="" href="/docs/patterns/blong-model">schema based UI</a>.</p>
+<p><strong>multi-crud</strong> — Editing one main record together with the rows of its related tables as one
+operation: one data integrity aggregate read, one change payload and one database transaction. See
+<a class="" href="/docs/concepts/multi-crud">multi-crud</a>.</p>
 <p><strong>orchestrator</strong> — The component that coordinates adapters and defines an API namespace, and the
 place business logic lives. See <a class="" href="/docs/concepts/orchestrator">orchestrator</a> and the
 <a class="" href="/docs/patterns/orchestrator">pattern</a>.</p>

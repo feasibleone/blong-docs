@@ -16,8 +16,8 @@
 
 <link rel="icon" sizes="32x32" href="img/manta32.png">
 <link rel="icon" sizes="64x64" href="img/manta64.png"><link rel="stylesheet" href="/assets/css/styles.4f7cf835.css">
-<script src="/assets/js/runtime~main.381057f2.js" defer="defer"></script>
-<script src="/assets/js/main.7c82b09e.js" defer="defer"></script>
+<script src="/assets/js/runtime~main.4673a9d3.js" defer="defer"></script>
+<script src="/assets/js/main.6e0b377b.js" defer="defer"></script>
 </head>
 <body>
 <svg style="display: none;"><defs>
@@ -41,6 +41,9 @@ are multiples of the capture frequency. A slot carries its actual <code>samples<
 is not interpolated — and a slot the process had nothing for is present with <code>samples: 0</code>.</p>
 <p>Inside a Kubernetes pod the scraper already knows the namespace, pod and node, so the process tags
 (<code>s</code>, <code>p</code>, <code>n</code>, <code>v</code>) are omitted there and emitted only outside a cluster.</p>
+<p>The generated Deployments carry the <code>prometheus.io/*</code> scrape annotations by default; see
+<a class="" href="/docs/patterns/metrics#prometheus-scraping">Prometheus scraping</a> for the annotation contract, the
+<code>spec.prometheus.scrape: false</code> opt-out and the dev-cluster Prometheus at <code>http://localhost:9090</code>.</p>
 <p>See the <a class="" href="/docs/patterns/metrics">pattern guide</a> for configuration, registering an adapter metric and
 a worked scrape and history response.</p></div></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="Docs pages"><a class="pagination-nav__link pagination-nav__link--prev" href="/docs/concepts/memory"><div class="pagination-nav__sublabel">Previous</div><div class="pagination-nav__label">Memory files</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/docs/concepts/modules"><div class="pagination-nav__sublabel">Next</div><div class="pagination-nav__label">Modules</div></a></nav></div></div></div></div></main></div></div></div></div>
 </body>

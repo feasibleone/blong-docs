@@ -16,8 +16,8 @@
 
 <link rel="icon" sizes="32x32" href="img/manta32.png">
 <link rel="icon" sizes="64x64" href="img/manta64.png"><link rel="stylesheet" href="/assets/css/styles.4f7cf835.css">
-<script src="/assets/js/runtime~main.381057f2.js" defer="defer"></script>
-<script src="/assets/js/main.7c82b09e.js" defer="defer"></script>
+<script src="/assets/js/runtime~main.4673a9d3.js" defer="defer"></script>
+<script src="/assets/js/main.6e0b377b.js" defer="defer"></script>
 </head>
 <body>
 <svg style="display: none;"><defs>
@@ -90,7 +90,7 @@ on page open.</li>
 <li class=""><strong><code>methods</code></strong> — override the inferred API method names (<code>${subject}.${object}.find</code>, <code>.get</code>,
 <code>.add</code>, <code>.edit</code>, <code>.remove</code>, <code>.report</code>).</li>
 <li class=""><strong><code>details</code></strong> — related entities rendered as editable sibling tables/cards and persisted with the
-main record through the aggregate/envelope contract.</li>
+main record through the data integrity aggregate/envelope contract.</li>
 <li class=""><strong><code>storedProcedure</code></strong> — opt in to persisting this model&#x27;s <code>get</code>/<code>add</code>/<code>edit</code> through its generated
 MySQL stored procedure <code>_&lt;subject&gt;_&lt;object&gt;MultiCrud</code> and migration-bound <code>.sql</code> artifact; it is a
 server-only flag resolving to <code>false</code> by default.</li>
@@ -118,10 +118,11 @@ data, synthesising <code>{value, label}</code> pairs using that model&#x27;s <co
 concurrent loads and caches results for the browser session.</p>
 <hr>
 <h2 class="anchor anchorTargetStickyNavbar_l5nE" id="preview-and-testing">Preview and Testing<a href="#preview-and-testing" class="hash-link" aria-label="Direct link to Preview and Testing" title="Direct link to Preview and Testing" translate="no">​</a></h2>
-<p>The mock adapter (the <code>@feasibleone/blong-mock</code> package, whose <code>withDefaults</code> the model system also
-uses) activates in <code>storybook</code> and <code>integration</code> environments and auto-generates all CRUD handlers
-from <code>.model</code> and <code>.fixture</code> handlers. No manual mock setup is needed — add a fixture handler named
-<code>{subject}Fixture</code> that returns sample data keyed by <code>&#x27;{subject}.{object}&#x27;</code>.</p>
+<p>The mock adapter (the <code>@feasibleone/blong-mock</code> package, which re-exports <code>withDefaults</code> from
+<code>@feasibleone/blong-fn/model</code>) activates in <code>storybook</code> and <code>integration</code> environments and
+auto-generates all CRUD handlers from <code>.model</code> and <code>.fixture</code> handlers. No manual mock setup is
+needed — add a fixture handler named <code>{subject}Fixture</code> that returns sample data keyed by
+<code>&#x27;{subject}.{object}&#x27;</code>.</p>
 <p>The <code>Model</code> React component (exported from <code>@feasibleone/blong-browser</code>) is the canonical way to
 render model pages in Storybook stories. It uses the full blong platform (loaded by
 <code>defineBlongStorybookPreview</code> in <code>.storybook/preview.tsx</code>) so all handlers are available — from the

@@ -16,8 +16,8 @@
 
 <link rel="icon" sizes="32x32" href="img/manta32.png">
 <link rel="icon" sizes="64x64" href="img/manta64.png"><link rel="stylesheet" href="/assets/css/styles.4f7cf835.css">
-<script src="/assets/js/runtime~main.381057f2.js" defer="defer"></script>
-<script src="/assets/js/main.7c82b09e.js" defer="defer"></script>
+<script src="/assets/js/runtime~main.4673a9d3.js" defer="defer"></script>
+<script src="/assets/js/main.6e0b377b.js" defer="defer"></script>
 </head>
 <body>
 <svg style="display: none;"><defs>
@@ -29,26 +29,26 @@
 page edits the athlete, its participations, campaigns and qualifications; saving it may insert some
 child rows, update others and delete a few. The straightforward implementation turns that into a fan
 of queries: insert the main row, insert every added row, update every edited row, delete every
-removed key, then read the aggregate back.</p>
+removed key, then read the data integrity aggregate back.</p>
 <p>Doing it from the application has two costs. Each statement is a separate round trip over the
 network, and if the writes must be atomic the transaction stays open while the client sends them one
 by one, so locks are held for the duration of the conversation. The rules around the rows — which
 key is generated, which foreign key it belongs to, which host owns it, what the audit columns say —
 are also repeated in every handler that writes a related table, and a forgotten transaction or a
-missing scope predicate silently produces a half-written aggregate.</p>
+missing scope predicate silently produces a half-written data integrity aggregate.</p>
 <p>The obvious answer is to move the sequence into a stored procedure. Then there is one call, one
 transaction and the database does all the work locally. The catch is maintenance: hand-written
 procedures multiply with every model and every dialect, drift from the table declarations, and
 become a second schema to keep in sync.</p>
 <h2 class="anchor anchorTargetStickyNavbar_l5nE" id="the-approach">The approach<a href="#the-approach" class="hash-link" aria-label="Direct link to The approach" title="Direct link to The approach" translate="no">​</a></h2>
-<p>Multi-crud takes the aggregate and its change envelope as the unit of work and generates the
-procedure that applies it. The client sends only data: the main object, and for each related table
-whose rows changed, the <code>{added, edited, deleted}</code> lists. The server normalises it — generating
-missing keys, stamping the host foreign key, filtering columns to the table schema — and sends one
-<code>CALL</code> with a JSON payload. Inside the database the generated procedure turns the JSON into row
-sources (<code>JSON_TABLE</code> in MySQL), applies every write in one transaction, and returns the refreshed
-aggregate as metadata/data resultset pairs. If anything fails, the transaction rolls back and the
-reserved <code>__error</code> pair is returned instead of partial data.</p>
+<p>Multi-crud takes the data integrity aggregate and its change envelope as the unit of work and
+generates the procedure that applies it. The client sends only data: the main object, and for each
+related table whose rows changed, the <code>{added, edited, deleted}</code> lists. The server normalises it —
+generating missing keys, stamping the host foreign key, filtering columns to the table schema — and
+sends one <code>CALL</code> with a JSON payload. Inside the database the generated procedure turns the JSON
+into row sources (<code>JSON_TABLE</code> in MySQL), applies every write in one transaction, and returns the
+refreshed data integrity aggregate as metadata/data resultset pairs. If anything fails, the
+transaction rolls back and the reserved <code>__error</code> pair is returned instead of partial data.</p>
 <p>The model declaration is the trigger, not the requirement. Multi-crud is the abstract pattern for
 editing several tables atomically; the model system is a way to automate its most common shape — one
 main table with related tables pointing at it through a single foreign key — and the athlete profile
@@ -63,8 +63,8 @@ everything?&quot; was never a rejection of procedures; it was a warning that han
 to test, version and refactor.</p>
 <p>Multi-crud does not reverse that trade-off. It removes the reason for it: the procedure is generated
 from the same TypeBox table declarations that create the tables, so it does not drift, and it exists
-only for the repeated aggregate-write pattern. Hand-written procedures remain a deliberate,
-reviewable choice for logic that is genuinely bespoke.</p>
+only for the repeated data integrity aggregate-write pattern. Hand-written procedures remain a
+deliberate, reviewable choice for logic that is genuinely bespoke.</p>
 <h2 class="anchor anchorTargetStickyNavbar_l5nE" id="what-is-new-knex-builds-the-procedure">What is new: knex builds the procedure<a href="#what-is-new-knex-builds-the-procedure" class="hash-link" aria-label="Direct link to What is new: knex builds the procedure" title="Direct link to What is new: knex builds the procedure" translate="no">​</a></h2>
 <p>The new piece is the way the procedure is produced. Knex is already the query builder and the schema
 abstraction in the adapter. The procedure builder records a sequence of ordinary knex query builders

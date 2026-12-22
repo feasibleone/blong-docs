@@ -6,6 +6,6 @@ type ModelsByKey = Record<string, IModelSpec | undefined>;
  * (`object: 'config'`) also auto-discovers every loaded `object: 'config'`, `pages: 'none'` model
  * and adds a tab per realm, so no realm names another in the editor.
  */
-export declare function resolveModelReferences(raw: IModelSpec, resolved: IResolvedModelSpec, models: ModelsByKey): IResolvedModelSpec;
+export declare function resolveModelReferences(raw: IModelSpec, resolved: IResolvedModelSpec, models: ModelsByKey, withDefaults: (spec: IModelSpec) => IResolvedModelSpec): IResolvedModelSpec;
 export {};
 //# sourceMappingURL=compose.d.ts.map

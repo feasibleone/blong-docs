@@ -16,8 +16,8 @@
 
 <link rel="icon" sizes="32x32" href="img/manta32.png">
 <link rel="icon" sizes="64x64" href="img/manta64.png"><link rel="stylesheet" href="/assets/css/styles.4f7cf835.css">
-<script src="/assets/js/runtime~main.381057f2.js" defer="defer"></script>
-<script src="/assets/js/main.7c82b09e.js" defer="defer"></script>
+<script src="/assets/js/runtime~main.4673a9d3.js" defer="defer"></script>
+<script src="/assets/js/main.6e0b377b.js" defer="defer"></script>
 </head>
 <body>
 <svg style="display: none;"><defs>
@@ -54,7 +54,8 @@ a level that would mention it then follows, and <code>USAGE_LINES</code> (the fl
 <p><code>lint</code> bundles its own cspell, eslint and tsc, so it works from any package without that package
 declaring them. Passed files narrow the spell and lint work; the type check still covers the
 package, because a file cannot be type-checked in isolation. <code>lint-staged</code> is the same command
-applied per-package over <code>git diff --cached</code>.</p>
+applied per-package over <code>git diff --cached</code>; it also runs <code>artifact sync --check</code> on every commit
+with staged work, because generated deploy scenario settings drift as soon as a manifest changes.</p>
 <p><code>--fix</code> is the markdown repair, and it is the same one the editor performs on save: prettier, then
 <code>markdownlint --fix</code>, then prettier again — the order that leaves a paragraph wrapped at 100 columns
 and a table aligned, because markdownlint has no fixer for <code>MD013</code> or <code>MD060</code>. A run without <code>--fix</code>

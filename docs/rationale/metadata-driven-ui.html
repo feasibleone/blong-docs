@@ -16,8 +16,8 @@
 
 <link rel="icon" sizes="32x32" href="img/manta32.png">
 <link rel="icon" sizes="64x64" href="img/manta64.png"><link rel="stylesheet" href="/assets/css/styles.4f7cf835.css">
-<script src="/assets/js/runtime~main.381057f2.js" defer="defer"></script>
-<script src="/assets/js/main.7c82b09e.js" defer="defer"></script>
+<script src="/assets/js/runtime~main.4673a9d3.js" defer="defer"></script>
+<script src="/assets/js/main.6e0b377b.js" defer="defer"></script>
 </head>
 <body>
 <svg style="display: none;"><defs>
@@ -301,8 +301,8 @@ server-side inter-realm communication.</p>
 <p>For the common 80 % of CRUD screens, one component — <code>subjectObjectComponent</code> in
 <code>core/blong-browser/src/model/</code>, the realm&#x27;s default <code>component/</code> export — accepts an array of
 <code>IModelSpec</code> objects and registers Browse / New / Open / Report pages for each entity, usually with
-<code>withDefaults</code> from <code>@feasibleone/blong-mock</code> filling in the declaration. This eliminates the need
-to write individual page components for standard list/edit workflows.</p>
+<code>withDefaults</code> from <code>@feasibleone/blong-fn/model</code> filling in the declaration. This eliminates the
+need to write individual page components for standard list/edit workflows.</p>
 <h2 class="anchor anchorTargetStickyNavbar_l5nE" id="trade-offs">Trade-offs<a href="#trade-offs" class="hash-link" aria-label="Direct link to Trade-offs" title="Direct link to Trade-offs" translate="no">​</a></h2>
 <ul>
 <li class=""><strong>Runtime schema fetching</strong> adds a network round-trip at startup. This is mitigated by per-subject

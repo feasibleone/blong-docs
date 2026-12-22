@@ -16,8 +16,8 @@
 
 <link rel="icon" sizes="32x32" href="img/manta32.png">
 <link rel="icon" sizes="64x64" href="img/manta64.png"><link rel="stylesheet" href="/assets/css/styles.4f7cf835.css">
-<script src="/assets/js/runtime~main.381057f2.js" defer="defer"></script>
-<script src="/assets/js/main.7c82b09e.js" defer="defer"></script>
+<script src="/assets/js/runtime~main.4673a9d3.js" defer="defer"></script>
+<script src="/assets/js/main.6e0b377b.js" defer="defer"></script>
 </head>
 <body>
 <svg style="display: none;"><defs>
@@ -36,8 +36,10 @@ subject is the namespace — usually the realm or one of its handler groups — 
 entity the predicate acts on.</p>
 <h2 class="anchor anchorTargetStickyNavbar_l5nE" id="conventions">Conventions<a href="#conventions" class="hash-link" aria-label="Direct link to Conventions" title="Direct link to Conventions" translate="no">​</a></h2>
 <ul>
-<li class=""><strong>Reuse a standard predicate before inventing one</strong>: <code>get</code>, <code>find</code>, <code>add</code>, <code>edit</code>, <code>remove</code>,
-<code>merge</code> for a single record; <code>insert</code>, <code>update</code>, <code>delete</code> for many.</li>
+<li class=""><strong>Reuse a standard predicate before inventing one</strong>: the four single-record verbs are <strong>AGER</strong>
+(<code>add</code>, <code>get</code>, <code>edit</code>, <code>remove</code>), Blong&#x27;s alternative to CRUD; together with <code>find</code>, <code>merge</code>,
+<code>insert</code>, <code>update</code> and <code>delete</code> they make <strong>FUMIGRADE</strong>, the nine standard predicates. To align an
+external vocabulary to Blong is to <em>fumigrade</em> it.</li>
 <li class=""><strong>Two-word properties</strong>: <code>userName</code>, not <code>name</code>; <code>customerId</code>, not <code>id</code>.</li>
 <li class=""><strong>One handler per file</strong>, so <code>ctrl+p</code> plus the first letters of the triple finds it.</li>
 <li class=""><strong>Injected library functions</strong> are named the same way but are not exposed: a function whose name

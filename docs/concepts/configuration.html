@@ -16,8 +16,8 @@
 
 <link rel="icon" sizes="32x32" href="img/manta32.png">
 <link rel="icon" sizes="64x64" href="img/manta64.png"><link rel="stylesheet" href="/assets/css/styles.4f7cf835.css">
-<script src="/assets/js/runtime~main.381057f2.js" defer="defer"></script>
-<script src="/assets/js/main.7c82b09e.js" defer="defer"></script>
+<script src="/assets/js/runtime~main.4673a9d3.js" defer="defer"></script>
+<script src="/assets/js/main.6e0b377b.js" defer="defer"></script>
 </head>
 <body>
 <svg style="display: none;"><defs>
@@ -61,18 +61,38 @@ when the module&#x27;s own source config names it, when the module&#x27;s parent
 this module, or when it is one of the keys the load itself merged in — a handler group&#x27;s own
 <code>config.ts</code> becomes a key of its realm&#x27;s block. The last two are why a suite root may configure a
 child realm (<code>commander: {showParentRow: true}</code>) without the realm repeating the key.</p>
-<p>Two limits are deliberate. A module that declares no schema has no way to say which keys are
-legitimate, so its own keys cannot be judged — only the platform root narrows the check to the keys
-the command line introduced, because a shared rc file carries keys for every suite in the
-repository. That narrowing is empty under the <code>cli</code> intent, where the command line is the command&#x27;s
-interface rather than configuration: <code>runCli</code> parses those flags itself and passes them as handler
-params, so a flag that also lands in the config is not an override. And the schema is used for
-unknown keys and types only: <code>required</code> keys and unknown keys inside a declared nested object are
-not enforced yet, because the schemas the repository ships are still incomplete.</p>
-<p>The check runs as the process loads, and again before a reloaded snapshot is installed: an rc edit
-that introduces an unknown key is refused, the previous configuration stays in place, and the
-rejection is reported. The same check survives the edit because a module&#x27;s validator re-reads its
-block from the candidate snapshot with a getter threaded down through the load.</p>
+<p>Unknown keys are judged at the platform root as well as in every nested module, so an unmarked
+typo for a realm or layer that is not loaded fails the load with its path. The <code>cli</code> intent keeps
+the one empty exception: there the command line is the command&#x27;s interface rather than
+configuration, and <code>runCli</code> parses those flags itself and passes them as handler params, so a flag
+that also lands in the config is not an override.</p>
+<h3 class="anchor anchorTargetStickyNavbar_l5nE" id="optional-component-keys">Optional component keys<a href="#optional-component-keys" class="hash-link" aria-label="Direct link to Optional component keys" title="Direct link to Optional component keys" translate="no">​</a></h3>
+<p>A shared rc file at the repository root is read by every package, so it carries keys for components
+that a given suite does not load. Write such a key with a trailing <code>?</code> to opt it into the suites that
+do load the component:</p>
+<div class="language-yaml codeBlockContainer_St0r theme-code-block" style="--prism-color:#000000;--prism-background-color:#ffffff"><div class="codeBlockContent_kRlz"><pre tabindex="0" class="prism-code language-yaml codeBlock_quga thin-scrollbar" style="color:#000000;background-color:#ffffff"><code class="codeBlockLines_k23V"><div class="token-line" style="color:#000000"><span class="token comment" style="color:rgb(0, 128, 0)"># .blong_devrc at the workspace root</span><span class="token plain"></span><br></div><div class="token-line" style="color:#000000"><span class="token plain"></span><span class="token key atrule">agent?</span><span class="token punctuation" style="color:rgb(4, 81, 165)">:</span><span class="token plain">                       </span><span class="token comment" style="color:rgb(0, 128, 0)"># applied only in suites that load the agent realm</span><span class="token plain"></span><br></div><div class="token-line" style="color:#000000"><span class="token plain">    </span><span class="token key atrule">agentDispatch</span><span class="token punctuation" style="color:rgb(4, 81, 165)">:</span><span class="token plain"></span><br></div><div class="token-line" style="color:#000000"><span class="token plain">        </span><span class="token key atrule">tickMs</span><span class="token punctuation" style="color:rgb(4, 81, 165)">:</span><span class="token plain"> </span><span class="token number" style="color:rgb(9, 134, 88)">10000</span><span class="token plain"></span><br></div><div class="token-line" style="color:#000000"><span class="token plain"></span><span class="token key atrule">workspace?</span><span class="token punctuation" style="color:rgb(4, 81, 165)">:</span><span class="token plain">                   </span><span class="token comment" style="color:rgb(0, 128, 0)"># optional adapter/orchestrator member of a realm</span><span class="token plain"></span><br></div><div class="token-line" style="color:#000000"><span class="token plain">    </span><span class="token key atrule">root</span><span class="token punctuation" style="color:rgb(4, 81, 165)">:</span><span class="token plain"> /tmp/blong</span><span class="token punctuation" style="color:rgb(4, 81, 165)">-</span><span class="token plain">agent</span><span class="token punctuation" style="color:rgb(4, 81, 165)">-</span><span class="token plain">workspace</span><br></div><div class="token-line" style="color:#000000"><span class="token plain"></span><span class="token key atrule">ticket</span><span class="token punctuation" style="color:rgb(4, 81, 165)">:</span><span class="token plain">                       </span><span class="token comment" style="color:rgb(0, 128, 0)"># unmarked: must be present wherever this file is read</span><span class="token plain"></span><br></div><div class="token-line" style="color:#000000"><span class="token plain">    </span><span class="token key atrule">github</span><span class="token punctuation" style="color:rgb(4, 81, 165)">:</span><span class="token plain"></span><br></div><div class="token-line" style="color:#000000"><span class="token plain">        </span><span class="token key atrule">baseUrl</span><span class="token punctuation" style="color:rgb(4, 81, 165)">:</span><span class="token plain"> https</span><span class="token punctuation" style="color:rgb(4, 81, 165)">:</span><span class="token plain">//api.github.com</span><br></div></code></pre></div></div>
+<p><code>name?</code> means &quot;apply this block as <code>name</code> only when <code>name</code> is present and active in this load;
+otherwise ignore it&quot;. Presence and activity are structural: a realm is present when it is a child of
+the suite (including framework realms it declares), and an adapter or orchestrator member is present
+when its file or group exists in the realm&#x27;s <code>adapter/</code> or <code>orchestrator/</code> folder; it is active when
+the loader will load it for the active intents and its config is not <code>false</code>. An active optional key
+is merged under any explicit <code>name</code> block from another source, with the explicit fields winning; an
+absent or inactive one is dropped before validation and never delivered. An unmarked unknown key
+for an absent component fails.</p>
+<p>Writing <code>name</code> and <code>name?</code> in the same configuration source — one rc file, one source config block
+or one loader parameter — is a validation error naming both keys and the object level, rather than a
+precedence rule. The pair from two different sources is legitimate and merges as above.</p>
+<p>The remaining limits are deliberate. A module that declares no schema has no way to say which keys
+are legitimate, so the schema is used for unknown keys and types only: <code>required</code> keys and unknown
+keys inside a declared nested object are not enforced yet, because the schemas the repository ships
+are still incomplete.</p>
+<p>The check runs as the process loads, and again before a reloaded snapshot is installed: the
+candidate snapshot goes through the same per-source pair check and optional-key resolution without
+mutating the snapshot that is installed, so a reload introducing an optional key for an active
+component or an absent one is accepted, while an unmarked unknown key, a type mismatch or a
+same-source pair is refused and the previous configuration stays in place. The same check survives
+the edit because a module&#x27;s validator re-reads its block from the candidate snapshot with a getter
+threaded down through the load.</p>
 <h2 class="anchor anchorTargetStickyNavbar_l5nE" id="reloading">Reloading<a href="#reloading" class="hash-link" aria-label="Direct link to Reloading" title="Direct link to Reloading" translate="no">​</a></h2>
 <p>The merged configuration is a live object: with the watcher enabled, a change to a watched rc file
 re-runs the merge, computes a diff against the previous snapshot, and installs the new one in a
@@ -86,6 +106,6 @@ values within the file layers. The <a class="" href="/docs/rationale/config-hot-
 has the detail, and the <a class="" href="/docs/concepts/watch">watch concept</a> covers the file watching itself.</p>
 <p>A log level is the one setting no port owns, so it is applied directly instead: a change to
 <code>log.level</code> re-points the process logger&#x27;s threshold, and a component whose own <code>logLevel</code> changed
-has its logger re-created — neither restarts anything.</p></div></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="Docs pages"><a class="pagination-nav__link pagination-nav__link--prev" href="/docs/concepts/code-coverage"><div class="pagination-nav__sublabel">Previous</div><div class="pagination-nav__label">Code Coverage</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/docs/concepts/definitions"><div class="pagination-nav__sublabel">Next</div><div class="pagination-nav__label">Definitions</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_sOzr thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#what-the-levels-are-for" class="table-of-contents__link toc-highlight">What the levels are for</a></li><li><a href="#where-the-configuration-came-from" class="table-of-contents__link toc-highlight">Where the configuration came from</a></li><li><a href="#validation" class="table-of-contents__link toc-highlight">Validation</a></li><li><a href="#reloading" class="table-of-contents__link toc-highlight">Reloading</a></li></ul></div></div></div></div></main></div></div></div></div>
+has its logger re-created — neither restarts anything.</p></div></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="Docs pages"><a class="pagination-nav__link pagination-nav__link--prev" href="/docs/concepts/code-coverage"><div class="pagination-nav__sublabel">Previous</div><div class="pagination-nav__label">Code Coverage</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/docs/concepts/definitions"><div class="pagination-nav__sublabel">Next</div><div class="pagination-nav__label">Definitions</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_sOzr thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#what-the-levels-are-for" class="table-of-contents__link toc-highlight">What the levels are for</a></li><li><a href="#where-the-configuration-came-from" class="table-of-contents__link toc-highlight">Where the configuration came from</a></li><li><a href="#validation" class="table-of-contents__link toc-highlight">Validation</a><ul><li><a href="#optional-component-keys" class="table-of-contents__link toc-highlight">Optional component keys</a></li></ul></li><li><a href="#reloading" class="table-of-contents__link toc-highlight">Reloading</a></li></ul></div></div></div></div></main></div></div></div></div>
 </body>
 </html>

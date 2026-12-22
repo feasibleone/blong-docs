@@ -16,8 +16,8 @@
 
 <link rel="icon" sizes="32x32" href="img/manta32.png">
 <link rel="icon" sizes="64x64" href="img/manta64.png"><link rel="stylesheet" href="/assets/css/styles.4f7cf835.css">
-<script src="/assets/js/runtime~main.381057f2.js" defer="defer"></script>
-<script src="/assets/js/main.7c82b09e.js" defer="defer"></script>
+<script src="/assets/js/runtime~main.4673a9d3.js" defer="defer"></script>
+<script src="/assets/js/main.6e0b377b.js" defer="defer"></script>
 </head>
 <body>
 <svg style="display: none;"><defs>
@@ -143,7 +143,7 @@ the entries that plan named, and only the ones the bank does not hold. Naming wh
 not a repair — a retain re-embeds every document it is given and queues a consolidation for each, so
 one entry that was missed would cost the file&#x27;s hundreds of neighbours.</p>
 <h3 class="anchor anchorTargetStickyNavbar_l5nE" id="pointing-the-cli-at-a-server">Pointing the CLI at a server<a href="#pointing-the-cli-at-a-server" class="hash-link" aria-label="Direct link to Pointing the CLI at a server" title="Direct link to Pointing the CLI at a server" translate="no">​</a></h3>
-<table><thead><tr><th>Setting</th><th>Default</th><th>Meaning</th></tr></thead><tbody><tr><td><code>HINDSIGHT_API_URL</code></td><td><code>http://localhost:8888</code></td><td>The server; <code>.blong_devrc</code> may hold it as <code>hindsight.url</code>.</td></tr><tr><td><code>HINDSIGHT_BANK</code></td><td><code>blong</code></td><td>Which bank to read and write; <code>.blong_devrc</code> <code>hindsight.bank</code>.</td></tr><tr><td><code>HINDSIGHT_DISABLED</code></td><td>unset</td><td><code>1</code>, <code>true</code>, <code>on</code> or <code>yes</code> turns the feature off, write hook included.</td></tr></tbody></table>
+<table><thead><tr><th>Setting</th><th>Default</th><th>Meaning</th></tr></thead><tbody><tr><td><code>HINDSIGHT_API_URL</code></td><td><code>http://localhost:8888</code></td><td>The server; <code>.hindsight_rc</code> may hold it as <code>hindsight.url</code>.</td></tr><tr><td><code>HINDSIGHT_BANK</code></td><td><code>blong</code></td><td>Which bank to read and write; <code>.hindsight_rc</code> <code>hindsight.bank</code>.</td></tr><tr><td><code>HINDSIGHT_DISABLED</code></td><td>unset</td><td><code>1</code>, <code>true</code>, <code>on</code> or <code>yes</code> turns the feature off, write hook included.</td></tr></tbody></table>
 <p>The server is deployed by <code>plans/memory-index/hindsight.sh</code>, which carries the two settings that
 cannot be changed later without wiping the bank: the embedding model, and therefore the vector
 width, and the bank&#x27;s <code>retain_extraction_mode: chunks</code> — entries are stored verbatim and ingestion
@@ -258,11 +258,10 @@ reaching main. The CI Summary table carries per-package memory counts and totals
 <code>(root)</code> row for <code>.github/memory/</code>), not a separate <code>Memory summary</code> block. It also reports the
 markdown a hand-written body would break — a section heading in the middle of a body, a line over
 100 columns, <code>&lt;placeholder&gt;</code> HTML, emphasis on a line of its own, a list or fence without a blank
-line around it.
-<code>memory format</code> is what repairs it, and it is the only fixer in the memory tree: a memory file is a
-format — per-entry digests, ids allocated across files, a <code>## Manual</code> section that is the user&#x27;s own
-— so a general formatter must not touch it. Every other markdown file is repaired by
-<code>blong-dev lint --fix --files &lt;paths&gt;</code>, which is what the editor does on save and what cspell and
+line around it. <code>memory format</code> is what repairs it, and it is the only fixer in the memory tree: a
+memory file is a format — per-entry digests, ids allocated across files, a <code>## Manual</code> section that
+is the user&#x27;s own — so a general formatter must not touch it. Every other markdown file is repaired
+by <code>blong-dev lint --fix --files &lt;paths&gt;</code>, which is what the editor does on save and what cspell and
 markdownlint then check (@@D-862).</p>
 <h2 class="anchor anchorTargetStickyNavbar_l5nE" id="pointing-at-a-note-from-the-code">Pointing at a note from the code<a href="#pointing-at-a-note-from-the-code" class="hash-link" aria-label="Direct link to Pointing at a note from the code" title="Direct link to Pointing at a note from the code" translate="no">​</a></h2>
 <p>A comment carries a <strong>summary</strong>, not the reasoning, and cites the entry that holds it with <code>@@</code>:</p>

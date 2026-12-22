@@ -16,8 +16,8 @@
 
 <link rel="icon" sizes="32x32" href="img/manta32.png">
 <link rel="icon" sizes="64x64" href="img/manta64.png"><link rel="stylesheet" href="/assets/css/styles.4f7cf835.css">
-<script src="/assets/js/runtime~main.381057f2.js" defer="defer"></script>
-<script src="/assets/js/main.7c82b09e.js" defer="defer"></script>
+<script src="/assets/js/runtime~main.4673a9d3.js" defer="defer"></script>
+<script src="/assets/js/main.6e0b377b.js" defer="defer"></script>
 </head>
 <body>
 <svg style="display: none;"><defs>
@@ -38,12 +38,53 @@ running suite imports whatever its own modules import — <code>plan.ts</code> b
 names, so the first artifact was one file short per package and nothing failed until a pod imported
 the missing module (F-376).</p>
 <p>Every deploy config sets the option now — <code>common/config/rush/deploy.json</code>, which is the one the
-image itself is built under (<code>rush deploy -p @feasibleone/blong-gogo</code>), and the two scenarios the
-artifacts come from. What it buys is visible in the tree that comes out of it: 869 MB, beside the 1
-GB image that ships it, measured rather than remembered (<code>du -sh common/deploy</code>, <code>podman images</code>),
-where the filtered tree was about half of that. The figure is worth keeping in view, because it is
-the honest size of a package that can boot, and &quot;optimising&quot; it back is how the missing-file failure
-returns.</p>
+image itself is built under (<code>rush deploy -p @feasibleone/blong-gogo</code>), and the scenarios the
+artifacts come from. The option is set by the scenario generator rather than hand-maintained, and
+<code>blong-dev artifact check</code> fails when a scenario loses it.</p>
+<p>The other half of the boundary is what a deployed tree carries. The scenarios and checks come from
+one policy in <code>tools/blong-dev</code> (<code>src/artifact/artifactPolicy.ts</code>): every scenario excludes the
+common development paths — <code>.tap</code>, <code>.ci-report</code>, <code>.playwright</code>, <code>.github</code>, <code>.rush</code>, test and story
+files — while keeping <code>includeNpmIgnoreFiles: true</code> because a package&#x27;s <code>.npmignore</code> is part of what
+it means to deploy. <code>deploy.json</code> is the framework image scenario and keeps its <code>dist/</code> trees; every
+other <code>deploy*.json</code> excludes browser-only dependencies on the projects that pull them
+(<code>blong-browser</code>, <code>blong-realm</code>, <code>blong-suite</code>, <code>blong-log</code>) and keeps <code>dist/**</code> only on the main
+portal. The platform closure — the dependency closure of <code>@feasibleone/blong-gogo</code>, including
+<code>@feasibleone/blong</code> and <code>@feasibleone/blong-fn</code> — is excluded from every non-image scenario&#x27;s
+deployed project set and each project&#x27;s dependency walk; a suite artifact carries only its own
+realms, the framework realms it loads and the portal bundle. Each project&#x27;s <code>dependenciesToExclude</code>
+lists only packages its own manifest declares, since Rush filters declared direct dependencies only.
+At fill time <code>fill.ts</code> links <code>@feasibleone/blong</code> and <code>@feasibleone/blong-fn</code> from the framework root
+(<code>BLONG_FRAMEWORK_ROOT</code>, default <code>/opt/blong/common/deploy</code>), after relativizing the artifact&#x27;s own
+links and keeping the framework links absolute into the image. Those two are the framework packages
+realm and suite source (and the carried <code>core/blong-browser</code>, <code>core/blong-server</code>,
+<code>core/blong-realm</code> and <code>tools/blong-log</code> packages) may import, plus their published subpaths; the
+runtime injects the helpers realms used to borrow from <code>blong-lib</code>/<code>blong-mock</code>/<code>lukaot</code> through
+<code>lib</code>, and a source guard (<code>tools/blong-dev/src/repo/runtimeImportGuard.test.ts</code>) fails any other
+<code>@feasibleone/*</code> import in deployed source. <code>tools/blong-log</code> keeps its own copy of the batch wire
+format because a suite artifact excludes lukaot, and <code>pipeline.test.ts</code> proves the two agree.</p>
+<p><code>blong-dev artifact sync</code> writes the <code>projectSettings</code> into every <code>common/config/rush/deploy*.json</code>
+(and <code>--check</code> fails when one drifts — it runs in the pre-commit hook, in the <code>blong-dev</code> test suite
+and as an explicit step in the deploy and kustomize workflows before deploying),
+<code>blong-dev artifact normalize</code> strips
+<code>devDependencies</code> from deployed manifests, and <code>blong-dev artifact check --tree &lt;dir&gt;</code> audits an
+assembled tree for development paths, browser-only packages, stray <code>dist</code> trees, missing portal
+output and <code>devDependencies</code> left in a manifest. The deploy and kustomize workflows run <code>normalize</code>
+and <code>check</code>
+before zipping tenant and operator artifacts, so a policy regression fails CI instead of publishing
+a larger zip.</p>
+<p>The result, measured on 2026-12-20 in the development checkout: after removing test output and
+browser-only dependencies, the sport deploy tree went from 1.9 GB to about 93 MB and the agent tree
+from 1.6 GB to about 76 MB. Excluding the platform closure and filling with the workspace framework
+root leaves the sport artifact at about 66 MB (5,207 files, 11 services) and the agent artifact at
+about 65 MB (5,035 files, 12 services), each with the framework packages linked into the framework
+root and no platform project; both filled artifacts loaded their server entry and generated their
+<code>k8s</code> base tree through the framework CLI. The sport portal bundle dropped from 58 MB to 45 MB and
+the agent&#x27;s from 57 MB to 44 MB, with the 10.7 MB <code>typebox-codegen</code> chunk and the <code>Watch</code> chunk
+gone. The framework image&#x27;s own deploy tree is about 1.3 GB, almost all of it the npm closure the
+platform resolves, and it no longer carries <code>.tap</code>, <code>.ci-report</code>, <code>.github</code> or test folders. Browser
+bundles are held to the same boundary by the Vite bundle guard: the browser platform no longer
+constructs <code>watch</code>, and <code>typebox-codegen</code>, <code>Watch</code> and the server-only stack fail a portal build if
+a browser import reaches them.</p>
 <h2 class="anchor anchorTargetStickyNavbar_l5nE" id="dockerignore-is-not-gitignore"><code>.dockerignore</code> is not <code>.gitignore</code><a href="#dockerignore-is-not-gitignore" class="hash-link" aria-label="Direct link to dockerignore-is-not-gitignore" title="Direct link to dockerignore-is-not-gitignore" translate="no">​</a></h2>
 <p>Both files list paths to leave out, and they mean different things: git tracks a working tree, while
 a build context is what gets sent to the builder. They are also matched by different rules, and that
@@ -78,10 +119,10 @@ which is a trade the next person to debug a container deserves to know about bef
 <h2 class="anchor anchorTargetStickyNavbar_l5nE" id="the-release-promotes-a-scanned-digest">The release promotes a scanned digest<a href="#the-release-promotes-a-scanned-digest" class="hash-link" aria-label="Direct link to The release promotes a scanned digest" title="Direct link to The release promotes a scanned digest" translate="no">​</a></h2>
 <p>The framework image is built on the release-please pull request from the PR merge tree (the bumped
 tree that includes the release&#x27;s changes from <code>main</code>), so its <code>package.json</code> files already carry the
-release versions. The build pushes a staging tag keyed by
-the checkout tree (<code>:tree-&lt;tree&gt;</code>), scans that exact digest, and records the tree, digest, version
-and scan verdict in an <code>image-release</code> metadata artifact. The run summary always names the critical
-vulnerabilities, or says explicitly that the scan found none.</p>
+release versions. The build pushes a staging tag keyed by the checkout tree (<code>:tree-&lt;tree&gt;</code>), scans
+that exact digest, and records the tree, digest, version and scan verdict in an <code>image-release</code>
+metadata artifact. The run summary always names the critical vulnerabilities, or says explicitly
+that the scan found none.</p>
 <p>On merge, Release compares the released tag commit&#x27;s tree, the metadata version and the passing scan
 verdict; when they agree it retags the same digest to <code>v&lt;version&gt;</code> with
 <code>docker buildx imagetools create</code> and adds version, revision and created annotations. The config
@@ -99,8 +140,11 @@ change travels in neither: the install owns the CRD and a reconcile skips it del
 the process that was running has to be restarted, because the volume keeps serving what it already
 unpacked.</p>
 <p>Sizes to keep in view, measured beside the tree they describe rather than remembered: the framework
-image is 1 GB and the deploy tree inside it 869 MB (<code>podman images</code>, <code>du -sh common/deploy</code>), while
-the suite artifact is 682 MB zipped and carries test output it does not need (T-264).</p>
+image&#x27;s deploy tree is about 1.3 GB, almost all of it the platform&#x27;s npm closure; after the
+platform-closure exclusion the sport and agent suite artifacts carry only their own packages and the
+browser bundle, and both zip smaller because they no longer carry test output, browser-only
+dependencies or platform projects. The policy, the <code>blong-dev artifact</code> commands and the workflow
+checks are what keep those numbers from drifting while new suites and scenarios are added.</p>
 <p>See the <a class="" href="/docs/patterns/kustomize">kustomize pattern</a> for the operational version of the same list —
 the layout, the volume and the artifact fields a reader sets — and
 <a class="" href="/docs/rationale/kustomize">the kustomize rationale</a> for why the deployer fetches the artifact rather than the

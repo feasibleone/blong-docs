@@ -16,8 +16,8 @@
 
 <link rel="icon" sizes="32x32" href="img/manta32.png">
 <link rel="icon" sizes="64x64" href="img/manta64.png"><link rel="stylesheet" href="/assets/css/styles.4f7cf835.css">
-<script src="/assets/js/runtime~main.381057f2.js" defer="defer"></script>
-<script src="/assets/js/main.7c82b09e.js" defer="defer"></script>
+<script src="/assets/js/runtime~main.4673a9d3.js" defer="defer"></script>
+<script src="/assets/js/main.6e0b377b.js" defer="defer"></script>
 </head>
 <body>
 <svg style="display: none;"><defs>
@@ -41,6 +41,11 @@ business&#x27;s use cases.</p>
 <p><code>Data integrity logic</code> - the part of the business logic, which ensures that data is persisted in
 an atomic and logically correct way. A common place to find such logic is in a database stored
 procedure.</p>
+</li>
+<li class="">
+<p><code>Data integrity aggregate</code> - the whole record a <a class="" href="/docs/concepts/multi-crud">multi-crud</a> operation reads and
+saves as one unit: the main object and the rows of its related tables as sibling keys. It is the
+unit the <code>data integrity logic</code> persists.</p>
 </li>
 <li class="">
 <p><code>Business process</code> / <code>workflow</code> - part of the business logic, that operates on top of the

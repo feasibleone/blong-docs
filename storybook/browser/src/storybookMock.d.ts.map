@@ -1,0 +1,1 @@
+{"version":3,"file":"storybookMock.d.ts","sourceRoot":"","sources":["../../src/storybookMock.ts"],"names":[],"mappings":"AAAA;;;;;GAKG;AACH,OAAO,KAAK,EAAC,QAAQ,EAAE,aAAa,EAAC,MAAM,oBAAoB,CAAC;AAEhE,wBAAsB,aAAa,CAC/B,OAAO,EAAE,QAAQ,CAAC;IAAC,IAAI,CAAC,EAAE,OAAO,CAAA;CAAC,EAAE,MAAM,CAAC,EAC3C,QAAQ,EAAE,MAAM,EAChB,QAAQ,EAAE,aAAa,CAAC,OAAO,CAAC;;GAOnC"}

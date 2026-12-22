@@ -16,8 +16,8 @@
 
 <link rel="icon" sizes="32x32" href="img/manta32.png">
 <link rel="icon" sizes="64x64" href="img/manta64.png"><link rel="stylesheet" href="/assets/css/styles.4f7cf835.css">
-<script src="/assets/js/runtime~main.381057f2.js" defer="defer"></script>
-<script src="/assets/js/main.7c82b09e.js" defer="defer"></script>
+<script src="/assets/js/runtime~main.4673a9d3.js" defer="defer"></script>
+<script src="/assets/js/main.6e0b377b.js" defer="defer"></script>
 </head>
 <body>
 <svg style="display: none;"><defs>
@@ -40,7 +40,7 @@ address the installer names in <code>kustomize.deploy.operator.ingress.host</cod
 </ul>
 <p>The suite&#x27;s tree never carries the operator: it carries the CR, and the bindings the operator needs
 in the suite&#x27;s namespaces. The operator&#x27;s own install tree carries the CRD, its RBAC, the
-<code>BLONG_RELEASE_TOKEN</code> reference and the ingress. The two are applied from <code>system/operator/local</code>
+<code>BLONG_OPERATOR_TOKEN</code> reference and the ingress. The two are applied from <code>system/operator/local</code>
 and the suite&#x27;s <code>system/kustomize/local</code> respectively.</p>
 <p>A CR can be applied before the artifact it names exists, which is the order a tenant installing a
 suite for the first time is in: the release patches a <code>BlongDeployment</code> that is already there, so
@@ -82,6 +82,24 @@ rather than hardcoding a prefix in a shell script:</p>
 <p>No address is in the map: a host belongs to the machine that deploys, so the operator&#x27;s comes from
 <code>.blong_k8src</code> and the suite&#x27;s portal host from the same file — see
 <a href="#where-an-address-comes-from" class="">where an address comes from</a>.</p>
+<h2 class="anchor anchorTargetStickyNavbar_l5nE" id="watch-mode-editing-with-the-fs-realm">Watch-mode editing with the fs realm<a href="#watch-mode-editing-with-the-fs-realm" class="hash-link" aria-label="Direct link to Watch-mode editing with the fs realm" title="Direct link to Watch-mode editing with the fs realm" translate="no">​</a></h2>
+<p>A dev deployment can edit a running suite without rebuilding or republishing an artifact: set
+<code>node.watch: true</code> on the deployment (the CR carries it as <code>spec.node.watch</code>, and every suite
+process runs under <code>node --watch</code>) and enable <code>realm/blong-fs</code> with <code>fs.fsDispatch.enabled: true</code>,
+the named roots <code>suite: /opt/deploy/suite</code> and <code>gogo: /opt/blong/common/deploy/core/blong-gogo</code>, and
+<code>fs.fsDispatch.shell.enabled</code> only if shell tasks are wanted. The realm is a companion, so every
+process carries the <code>fs</code> namespace; <code>blong-kustomize</code> gives it the generic <code>fs</code> Service and the
+existing <code>/rpc/&lt;namespace&gt;</code> ingress pattern routes <code>/rpc/fs</code> there with no new ingress declaration,
+and the suite Role grants <code>pods/proxy</code> so the pod proxy can reach a sibling pod.</p>
+<p>Target the pod on the node whose volume is being edited: a <code>nodeLocal</code> suite volume is one directory
+per node, so <code>/rpc/fs/targets</code> reports each pod&#x27;s <code>nodeName</code>; a <code>shared</code> volume is the same on every
+node. Editing under <code>suite</code> changes that node&#x27;s artifact volume and every watched process importing
+the file restarts. Editing under <code>gogo</code> changes the framework package inside that pod&#x27;s writable
+image layer and restarts the processes that import it, but the edit is pod-lifetime — replacing the
+pod reverts to the image copy until the framework is mounted from a writable volume or rebuilt into
+an image. Production deployments leave <code>fs.fsDispatch.enabled</code> false; the host-volume and git-source
+provisioning above the roots is deferred (see
+<a class="" href="/docs/patterns/rest-fs#what-is-deferred">the REST filesystem pattern</a>).</p>
 <h2 class="anchor anchorTargetStickyNavbar_l5nE" id="githubworkflowsdeployyaml"><code>.github/workflows/deploy.yaml</code><a href="#githubworkflowsdeployyaml" class="hash-link" aria-label="Direct link to githubworkflowsdeployyaml" title="Direct link to githubworkflowsdeployyaml" translate="no">​</a></h2>
 <p>The workflow has one trigger that matters for releases and one for people:</p>
 <ul>
@@ -216,6 +234,6 @@ publishes the operator and suite zips to a file server in the cluster, and its <
 applies the generated trees, waits for the migration Job, checks the portal and logs in.
 <code>realm/blong-sport</code> is deployed with <code>SUITE_SCENARIO=sport ARTIFACT_NAME=sport.zip</code>; see its README
 for the command. The runbook and the workflow differ in where the artifact comes from, not in what a
-correct deployment is.</p></div></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="Docs pages"><a class="pagination-nav__link pagination-nav__link--prev" href="/docs/patterns/deletion"><div class="pagination-nav__sublabel">Previous</div><div class="pagination-nav__label">Deletion modes</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/docs/patterns/eip"><div class="pagination-nav__sublabel">Next</div><div class="pagination-nav__label">EIP patterns</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_sOzr thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#the-three-halves" class="table-of-contents__link toc-highlight">The three halves</a></li><li><a href="#githubdeploymentsjson" class="table-of-contents__link toc-highlight"><code>.github/deployments.json</code></a></li><li><a href="#githubworkflowsdeployyaml" class="table-of-contents__link toc-highlight"><code>.github/workflows/deploy.yaml</code></a></li><li><a href="#where-an-address-comes-from" class="table-of-contents__link toc-highlight">Where an address comes from</a><ul><li><a href="#a-host-a-realm-contributes" class="table-of-contents__link toc-highlight">A host a realm contributes</a></li></ul></li><li><a href="#the-cluster-prerequisites" class="table-of-contents__link toc-highlight">The cluster prerequisites</a></li><li><a href="#proving-it-locally" class="table-of-contents__link toc-highlight">Proving it locally</a></li></ul></div></div></div></div></main></div></div></div></div>
+correct deployment is.</p></div></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="Docs pages"><a class="pagination-nav__link pagination-nav__link--prev" href="/docs/patterns/deletion"><div class="pagination-nav__sublabel">Previous</div><div class="pagination-nav__label">Deletion modes</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/docs/patterns/eip"><div class="pagination-nav__sublabel">Next</div><div class="pagination-nav__label">EIP patterns</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_sOzr thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#the-three-halves" class="table-of-contents__link toc-highlight">The three halves</a></li><li><a href="#githubdeploymentsjson" class="table-of-contents__link toc-highlight"><code>.github/deployments.json</code></a></li><li><a href="#watch-mode-editing-with-the-fs-realm" class="table-of-contents__link toc-highlight">Watch-mode editing with the fs realm</a></li><li><a href="#githubworkflowsdeployyaml" class="table-of-contents__link toc-highlight"><code>.github/workflows/deploy.yaml</code></a></li><li><a href="#where-an-address-comes-from" class="table-of-contents__link toc-highlight">Where an address comes from</a><ul><li><a href="#a-host-a-realm-contributes" class="table-of-contents__link toc-highlight">A host a realm contributes</a></li></ul></li><li><a href="#the-cluster-prerequisites" class="table-of-contents__link toc-highlight">The cluster prerequisites</a></li><li><a href="#proving-it-locally" class="table-of-contents__link toc-highlight">Proving it locally</a></li></ul></div></div></div></div></main></div></div></div></div>
 </body>
 </html>
